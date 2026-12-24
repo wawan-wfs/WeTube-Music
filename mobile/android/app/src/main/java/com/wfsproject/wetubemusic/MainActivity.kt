@@ -75,9 +75,9 @@ class MainActivity : ComponentActivity() {
             val playing by app.player.playing.collectAsState()
             val awake = fullscreen || playing && settings.keepScreenOn && app.nav.player && app.nav.panel == Panel.Lyrics
             LaunchedEffect(awake) { if (awake) window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON) else window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON) }
-            BackHandler(fullscreen) { setFullscreen(false) }
+            BackHandler(fullscreen) { showFullscreen(false) }
             MusicTheme(settings, dark) {
-                if (pip || fullscreen) Box(Modifier.fillMaxSize().background(Color.Black).clickable(enabled = !pip) { setFullscreen(false) }) { VideoView(Modifier.fillMaxSize()) }
+                if (pip || fullscreen) Box(Modifier.fillMaxSize().background(Color.Black).clickable(enabled = !pip) { showFullscreen(false) }) { VideoView(Modifier.fillMaxSize()) }
                 else Shell()
             }
         }
@@ -142,7 +142,7 @@ class MainActivity : ComponentActivity() {
         pip = isInPictureInPictureMode
     }
 
-    fun setFullscreen(on: Boolean) {
+    fun showFullscreen(on: Boolean) {
         fullscreen = on
         val s = App.app.player.videoSize.value
         requestedOrientation = if (on && s.width > s.height) ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE else ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED

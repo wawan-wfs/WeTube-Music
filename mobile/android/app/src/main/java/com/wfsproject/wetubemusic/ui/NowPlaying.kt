@@ -254,7 +254,7 @@ private fun Art(t: Track, modifier: Modifier) {
                 val activity = LocalContext.current as? MainActivity
                 Row(Modifier.align(Alignment.BottomEnd)) {
                     IconButton(onClick = { activity?.enterPip() }) { Icon(Icons.Rounded.PictureInPictureAlt, stringResource(R.string.pip), tint = Color.White) }
-                    IconButton(onClick = { activity?.setFullscreen(true) }) { Icon(Icons.Rounded.Fullscreen, stringResource(R.string.fullscreen), tint = Color.White) }
+                    IconButton(onClick = { activity?.showFullscreen(true) }) { Icon(Icons.Rounded.Fullscreen, stringResource(R.string.fullscreen), tint = Color.White) }
                 }
             }
         } else Cover(t.cover(1080), move.size(side), RoundedCornerShape(16.dp))
