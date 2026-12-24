@@ -155,7 +155,7 @@ fun Shell() {
 
     BoxWithConstraints(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
         val landscape = maxWidth > maxHeight
-        val tall = tall
+        val tall = maxHeight >= 480.dp
         val tablet = when (settings.layout) {
             "tablet" -> true
             "phone" -> false
