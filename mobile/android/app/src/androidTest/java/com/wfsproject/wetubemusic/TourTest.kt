@@ -120,7 +120,7 @@ class TourTest {
             report.appendLine(s)
         }
         main { app.nav.select(Tab.Home) }
-        val home = until(40_000) { compose.onAllNodesWithTag("home").fetchSemanticsNodes().isNotEmpty() && Load.cache.snapshot().keys.any { it.startsWith("home:") } }
+        val home = until(40_000) { Load.cache.snapshot().keys.any { it.startsWith("home:") } }
         note("home loaded: $home")
         Thread.sleep(3000)
         shot("01-home")

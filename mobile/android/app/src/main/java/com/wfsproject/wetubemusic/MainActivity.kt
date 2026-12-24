@@ -2,6 +2,7 @@ package com.wfsproject.wetubemusic
 
 import android.Manifest
 import android.app.PictureInPictureParams
+import android.app.SearchManager
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
@@ -10,6 +11,7 @@ import android.content.pm.PackageManager
 import android.content.res.Configuration
 import android.os.Build
 import android.os.Bundle
+import android.provider.MediaStore
 import android.util.Rational
 import android.view.WindowManager
 import androidx.activity.ComponentActivity
@@ -37,6 +39,7 @@ import androidx.media3.session.MediaController
 import androidx.media3.session.SessionToken
 import com.google.common.util.concurrent.ListenableFuture
 import com.wfsproject.wetubemusic.core.Links
+import com.wfsproject.wetubemusic.core.SearchFilter
 import com.wfsproject.wetubemusic.core.Updater
 import com.wfsproject.wetubemusic.player.PlaybackService
 import com.wfsproject.wetubemusic.ui.MusicTheme
@@ -113,6 +116,12 @@ class MainActivity : ComponentActivity() {
     private fun handle(intent: Intent) {
         val app = App.app
         if (intent.getBooleanExtra(SHOW_PLAYER, false)) app.nav.player = true
+        // "Play … on WeTube Music", said to the assistant.
+        if (intent.action == MediaStore.INTENT_ACTION_MEDIA_PLAY_FROM_SEARCH) {
+            val q = intent.getStringExtra(SearchManager.QUERY).orEmpty()
+            if (q.isBlank()) app.player.resume() else app.change(null) { app.music.search(q, SearchFilter.Songs).tracks.firstOrNull()?.let(app.player::playRadio) }
+            return
+        }
         when (intent.action) {
             Intent.ACTION_VIEW -> intent.dataString
             Intent.ACTION_SEND -> intent.getStringExtra(Intent.EXTRA_TEXT)
