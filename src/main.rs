@@ -174,8 +174,8 @@ fn main() -> eframe::Result {
     let background = std::env::var_os("YTM_BACKGROUND").is_some();
     ui::init_titlebar(&data_dir());
     let mut viewport = egui::ViewportBuilder::default()
-        .with_title("Aeri")
-        .with_app_id("ytm-rs")
+        .with_title("WeTube Music")
+        .with_app_id("wetube-music")
         .with_inner_size(DEFAULT_SIZE)
         .with_min_inner_size(MIN_SIZE)
         // Windows, and Linux where the desktop draws none: the app draws its own title
@@ -228,7 +228,7 @@ fn main() -> eframe::Result {
     // `swap_buffers` an hour in) isn't one at start-up and shouldn't switch renderers.
     let started = std::cell::Cell::new(false);
     let run = eframe::run_native(
-        "ytm-rs",
+        "wetube-music",
         options,
         Box::new(|cc| {
             started.set(true);
@@ -263,7 +263,7 @@ fn main() -> eframe::Result {
             theme::follow_system_scheme(wake);
             // Whether song notifications can show here (Windows: a Start menu entry).
             notify::look_up();
-            // Keep `aeri:` and `ytm-rs:` links pointing at this copy; dev builds leave it alone
+            // Keep `wetubemusic:` and `wetube-music:` links pointing at this copy; dev builds leave it alone
             // (even with YTM_UPDATE_FORCE).
             if update::installed() && !cfg!(debug_assertions) {
                 deeplink::register_protocol();
@@ -454,7 +454,7 @@ fn log_file_path() -> Option<std::path::PathBuf> {
     if cfg!(debug_assertions) {
         return None;
     }
-    Some(data_dir().join("aeri.log"))
+    Some(data_dir().join("wetubemusic.log"))
 }
 
 #[cfg(windows)]
@@ -471,26 +471,19 @@ fn hwnd(_: &eframe::CreationContext) -> Option<*mut std::ffi::c_void> {
     None
 }
 
-/// Makes the last run's `aeri.log` in `dir` its `aeri.prev.log`. Versions before the rename
-/// to Aeri called them `ytm-rs.log` and `ytm-rs.prev.log`: after an update the last run's is
-/// kept under the new name, and what's left of the old ones goes, so a stale one isn't sent
-/// with a bug report.
+/// Makes the last run's `wetubemusic.log` in `dir` its `wetubemusic.prev.log`.
 fn keep_last_log(dir: &std::path::Path) {
-    let (log, old) = (dir.join("aeri.log"), dir.join("ytm-rs.log"));
-    let last = if log.exists() { &log } else { &old };
-    let _ = std::fs::rename(last, dir.join("aeri.prev.log"));
-    let _ = std::fs::remove_file(&old);
-    let _ = std::fs::remove_file(dir.join("ytm-rs.prev.log"));
+    let _ = std::fs::rename(dir.join("wetubemusic.log"), dir.join("wetubemusic.prev.log"));
 }
 
 /// Log to stderr in debug builds; release builds have no console, so log to a file
 /// next to the settings (overwritten each launch).
 fn init_logging() {
     let mut builder = env_logger::Builder::from_env(
-        // A test build can be made more talkative: YTM_DEFAULT_LOG=warn,ytm_rs=debug cargo build.
+        // A test build can be made more talkative: YTM_DEFAULT_LOG=warn,wetube_music=debug cargo build.
         // The Discord crate warns on every failed connect, and we retry every 15 s while Discord
         // is closed, which would bury the rest of the log.
-        env_logger::Env::default().default_filter_or(option_env!("YTM_DEFAULT_LOG").unwrap_or("warn,ytm_rs=info,discord_rich_presence=error")),
+        env_logger::Env::default().default_filter_or(option_env!("YTM_DEFAULT_LOG").unwrap_or("warn,wetube_music=info,discord_rich_presence=error")),
     );
     if let Some(path) = log_file_path() {
         if let Some(dir) = path.parent().filter(|p| !p.as_os_str().is_empty()) {
@@ -662,6 +655,9 @@ fn settle_window_system() {
     let _ = WAYLAND.set((wayland, wayland && !x11));
 }
 
+/// Who makes the app, shown under its name.
+pub const CREDIT: &str = "by WFS Project";
+
 pub fn data_dir() -> std::path::PathBuf {
     if let Some(d) = std::env::var_os("YTM_DATA_DIR") {
         return d.into();
@@ -669,7 +665,7 @@ pub fn data_dir() -> std::path::PathBuf {
     if let Some(dir) = update::portable_dir() {
         return dir.join("data");
     }
-    directories::ProjectDirs::from("", "", "ytm-rs").expect("no home directory").data_dir().to_path_buf()
+    directories::ProjectDirs::from("", "", "wetube-music").expect("no home directory").data_dir().to_path_buf()
 }
 
 #[cfg(test)]
@@ -706,9 +702,9 @@ mod tests {
     #[test]
     fn startup_error_description_includes_log_path_only_when_present() {
         assert_eq!(startup_error_description("OpenGL 2.0 required", None), "OpenGL 2.0 required");
-        let with_log = startup_error_description("OpenGL 2.0 required", Some(Path::new("/tmp/aeri.log")));
+        let with_log = startup_error_description("OpenGL 2.0 required", Some(Path::new("/tmp/wetubemusic.log")));
         assert!(with_log.contains("OpenGL 2.0 required"));
-        assert!(with_log.contains("/tmp/aeri.log"));
+        assert!(with_log.contains("/tmp/wetubemusic.log"));
     }
 
     /// The files in a folder that had `before` in it, once a launch has set the last log aside.
@@ -740,27 +736,15 @@ mod tests {
     }
 
     #[test]
-    fn the_last_log_before_the_rename_is_kept_under_the_new_name() {
-        let after = after_keep_last_log("old", &[("ytm-rs.log", "last"), ("ytm-rs.prev.log", "before")]);
-        assert_eq!(after, files(&[("aeri.prev.log", "last")]));
-    }
-
-    #[test]
-    fn old_log_names_go_when_there_is_a_new_one() {
-        let before = [("aeri.log", "last"), ("aeri.prev.log", "before"), ("ytm-rs.log", "old"), ("ytm-rs.prev.log", "older")];
-        assert_eq!(after_keep_last_log("both", &before), files(&[("aeri.prev.log", "last")]));
-    }
-
-    #[test]
     fn each_launch_keeps_the_last_log() {
-        let after = after_keep_last_log("later", &[("aeri.log", "last"), ("aeri.prev.log", "before")]);
-        assert_eq!(after, files(&[("aeri.prev.log", "last")]));
+        let after = after_keep_last_log("later", &[("wetubemusic.log", "last"), ("wetubemusic.prev.log", "before")]);
+        assert_eq!(after, files(&[("wetubemusic.prev.log", "last")]));
     }
 
     #[test]
     fn keeping_the_last_log_leaves_other_files_alone() {
-        let others = [("app.ron", "settings"), ("worker.log", "sing"), ("ytm-rs.log.txt", "a copy")];
-        let after = after_keep_last_log("others", &[others[0], others[1], ("ytm-rs.log", "last"), others[2]]);
-        assert_eq!(after, files(&[("aeri.prev.log", "last"), others[0], others[1], others[2]]));
+        let others = [("app.ron", "settings"), ("worker.log", "sing"), ("wetubemusic.log.txt", "a copy")];
+        let after = after_keep_last_log("others", &[others[0], others[1], ("wetubemusic.log", "last"), others[2]]);
+        assert_eq!(after, files(&[others[0], others[2], ("wetubemusic.prev.log", "last"), others[1]]));
     }
 }

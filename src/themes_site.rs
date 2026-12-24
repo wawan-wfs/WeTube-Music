@@ -50,7 +50,7 @@ pub fn image_url(path: &str) -> Option<String> {
     Some(format!("{}{path}", base()?))
 }
 
-/// The theme a link is to: `aeri://theme/<id>` (or by the old scheme), or the theme's page
+/// The theme a link is to: `wetubemusic://theme/<id>` (or by the old scheme), or the theme's page
 /// on the site. Only the id is taken, and only one that can be a theme's: where it's
 /// downloaded from is the app's to say, never the link's.
 pub fn theme_link(word: &str) -> Option<String> {
@@ -246,7 +246,7 @@ pub fn owns(url: &str) -> bool {
 /// not followed to anywhere else.
 pub fn client(wait: Duration) -> reqwest::Result<reqwest::Client> {
     crate::proxy::apply(reqwest::Client::builder())
-        .user_agent(concat!("Aeri/", env!("CARGO_PKG_VERSION")))
+        .user_agent(concat!("WeTubeMusic/", env!("CARGO_PKG_VERSION")))
         .connect_timeout(Duration::from_secs(10))
         .timeout(wait)
         .redirect(reqwest::redirect::Policy::none())
@@ -292,13 +292,13 @@ mod tests {
     #[test]
     fn links_to_a_theme() {
         for (link, id) in [
-            ("aeri://theme/midnight-drive", "midnight-drive"),
-            ("Aeri://Theme/midnight-drive/?from=site#top", "midnight-drive"),
-            ("ytm-rs://theme/midnight-drive", "midnight-drive"),
-            ("ytm-rs://theme/midnight-drive/", "midnight-drive"),
-            ("YTM-RS://Theme/abc", "abc"),
-            ("\"ytm-rs://theme/a1b\"", "a1b"),
-            ("ytm-rs://theme/midnight-drive?from=site#top", "midnight-drive"),
+            ("wetubemusic://theme/midnight-drive", "midnight-drive"),
+            ("WeTubeMusic://Theme/midnight-drive/?from=site#top", "midnight-drive"),
+            ("wetube-music://theme/midnight-drive", "midnight-drive"),
+            ("wetube-music://theme/midnight-drive/", "midnight-drive"),
+            ("WETUBE-MUSIC://Theme/abc", "abc"),
+            ("\"wetube-music://theme/a1b\"", "a1b"),
+            ("wetube-music://theme/midnight-drive?from=site#top", "midnight-drive"),
             ("https://themes.example/theme/midnight-drive", "midnight-drive"),
             ("https://themes.example/theme/midnight-drive/", "midnight-drive"),
             ("HTTPS://Themes.Example/theme/midnight-drive?ref=x&y=1#comments", "midnight-drive"),
@@ -308,15 +308,15 @@ mod tests {
             assert_eq!(theme_link_at(link, Some(TEST_SITE), Some(LOCAL)).as_deref(), Some(id), "{link}");
         }
         let longest = "a".repeat(40);
-        assert_eq!(theme_link_at(&format!("ytm-rs://theme/{longest}"), Some(TEST_SITE), Some(TEST_SITE)), Some(longest));
+        assert_eq!(theme_link_at(&format!("wetube-music://theme/{longest}"), Some(TEST_SITE), Some(TEST_SITE)), Some(longest));
     }
 
     #[test]
     fn without_an_address_only_the_apps_own_link_is_a_themes() {
-        for link in ["aeri://theme/midnight-drive", "ytm-rs://theme/midnight-drive", "YTM-RS://Theme/midnight-drive/", "ytm-rs://theme/midnight-drive?from=site#top"] {
+        for link in ["wetubemusic://theme/midnight-drive", "wetube-music://theme/midnight-drive", "WETUBE-MUSIC://Theme/midnight-drive/", "wetube-music://theme/midnight-drive?from=site#top"] {
             assert_eq!(theme_link_at(link, None, None).as_deref(), Some("midnight-drive"), "{link}");
         }
-        for link in ["https://themes.example/theme/midnight-drive", "http://localhost:8787/theme/midnight-drive", "https:///theme/midnight-drive", "://theme/midnight-drive", "ytm-rs://theme/.."] {
+        for link in ["https://themes.example/theme/midnight-drive", "http://localhost:8787/theme/midnight-drive", "https:///theme/midnight-drive", "://theme/midnight-drive", "wetube-music://theme/.."] {
             assert_eq!(theme_link_at(link, None, None), None, "{link}");
         }
         // A copy in use is one, with or without the site's own.
@@ -342,36 +342,36 @@ mod tests {
 
     #[test]
     fn links_that_are_not() {
-        let too_long = format!("ytm-rs://theme/{}", "a".repeat(41));
+        let too_long = format!("wetube-music://theme/{}", "a".repeat(41));
         for link in [
             "",
             "midnight-drive",
-            "aeri://theme/",
-            "aeri://theme/..",
-            "aeri://theme/Midnight-Drive",
-            "aeri://themes/midnight-drive",
-            "aeri://show",
-            "ytm-rs://theme",
-            "ytm-rs://theme/",
-            "ytm-rs://theme/..",
-            "ytm-rs://theme/../midnight-drive",
-            "ytm-rs://theme/..%2Fmidnight-drive",
-            "ytm-rs://theme/Midnight-Drive",
-            "ytm-rs://theme/ab",
+            "wetubemusic://theme/",
+            "wetubemusic://theme/..",
+            "wetubemusic://theme/Midnight-Drive",
+            "wetubemusic://themes/midnight-drive",
+            "wetubemusic://show",
+            "wetube-music://theme",
+            "wetube-music://theme/",
+            "wetube-music://theme/..",
+            "wetube-music://theme/../midnight-drive",
+            "wetube-music://theme/..%2Fmidnight-drive",
+            "wetube-music://theme/Midnight-Drive",
+            "wetube-music://theme/ab",
             too_long.as_str(),
-            "ytm-rs://theme/-abc",
-            "ytm-rs://theme/abc-",
-            "ytm-rs://theme/a_b_c",
-            "ytm-rs://theme/a.b.c",
-            "ytm-rs://theme/con",
-            "ytm-rs://theme/midnight-drive/download",
-            "ytm-rs://theme//midnight-drive",
-            "ytm-rs://theme/midnight-drive//",
-            "ytm-rs://theme/a\\b",
-            "ytm-rs://themes/midnight-drive",
-            "ytm-rs://show",
-            "ytm-rs://jam/ABC234",
-            "ytm-rs://room/ABC234",
+            "wetube-music://theme/-abc",
+            "wetube-music://theme/abc-",
+            "wetube-music://theme/a_b_c",
+            "wetube-music://theme/a.b.c",
+            "wetube-music://theme/con",
+            "wetube-music://theme/midnight-drive/download",
+            "wetube-music://theme//midnight-drive",
+            "wetube-music://theme/midnight-drive//",
+            "wetube-music://theme/a\\b",
+            "wetube-music://themes/midnight-drive",
+            "wetube-music://show",
+            "wetube-music://jam/ABC234",
+            "wetube-music://room/ABC234",
             // Only the theme's own page, and only on the site.
             "https://themes.example/",
             "https://themes.example/theme/",
@@ -399,7 +399,7 @@ mod tests {
         assert_eq!(base_from(None, Some("https://themes.example/")).as_deref(), site);
         assert_eq!(base_from(Some("http://localhost:8787/"), site).as_deref(), Some("http://localhost:8787"));
         assert_eq!(base_from(Some(" https://staging.example "), site).as_deref(), Some("https://staging.example"));
-        for bad in ["", "localhost:8787", "file:///c:/themes", "ytm-rs://theme"] {
+        for bad in ["", "localhost:8787", "file:///c:/themes", "wetube-music://theme"] {
             assert_eq!(base_from(Some(bad), site).as_deref(), site, "{bad}");
         }
     }
@@ -413,7 +413,7 @@ mod tests {
     #[test]
     fn without_the_sites_there_is_no_address_unless_one_is_set() {
         assert_eq!(base_from(None, None), None);
-        for bad in ["", "localhost:8787", "file:///c:/themes", "ytm-rs://theme"] {
+        for bad in ["", "localhost:8787", "file:///c:/themes", "wetube-music://theme"] {
             assert_eq!(base_from(Some(bad), None), None, "{bad}");
         }
         assert_eq!(base_from(Some("http://localhost:8787/"), None).as_deref(), Some("http://localhost:8787"));
@@ -464,10 +464,10 @@ mod tests {
             { "slug": "../../evil", "name": "Bad id" },
             { "slug": "Upper", "name": "Bad id" },
             { "slug": "classic", "name": "A built-in theme's id" },
-            { "slug": "ytm-rs", "name": "The id the app's own theme had" },
+            { "slug": "wetube-music", "name": "The id the app's own theme had" },
             { "name": "No id" },
             { "slug": "official", "name": "Official", "image": null, "card": "/media/00000000000000000000000000000000.webp", "official": true,
-              "body": { "__creators": ["one", "two"] }, "owner": { "login": "Aeri", "name": "Aeri" } },
+              "body": { "__creators": ["one", "two"] }, "owner": { "login": "WeTube Music", "name": "WeTube Music" } },
             { "slug": "not-official", "image": "/media/11111111111111111111111111111111.png", "card": "/media/00000000000000000000000000000000.webp",
               "body": { "__creators": ["someone else"] }, "owner": { "login": "who" } },
             { "slug": "only-ours", "image": "https://evil.example/x.png", "card": "https://evil.example/y.png" },
@@ -503,7 +503,7 @@ mod tests {
         }
         for source in [
             "",
-            "Aeri",
+            "WeTube Music",
             "Better Lyrics: someone/midnight-drive 1.4.2",
             "Aeri themes: https://themes.aerimusic.app/theme/midnight-drive",
             "Aeri themes: https://themes.aerimusic.app/theme/midnight-drive v",

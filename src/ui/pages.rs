@@ -5210,7 +5210,7 @@ fn settings_about(app: &mut App, ui: &mut Ui) {
         // The row only senses hover, so it's no extra Tab stop: the pill is the one for
         // the keyboard and screen readers.
         let (mut copy, mut on_pill) = (false, false);
-        let row = setting_row_response(ui, &format!("Aeri {version}"), Some(tr!("settings-about-tagline")), 210.0, |ui| {
+        let row = setting_row_response(ui, &format!("WeTube Music {version}"), Some(tr!("settings-about-tagline")), 210.0, |ui| {
             let p = pill(ui, tr!("settings-copy"), Some(icon::COPY), false);
             (copy, on_pill) = (p.clicked(), p.contains_pointer());
         });
@@ -5236,6 +5236,14 @@ fn settings_about(app: &mut App, ui: &mut Ui) {
             ui.ctx().copy_text(version);
             app.toast(tr!("settings-version-copied"));
         }
+        divider(ui);
+        setting_row(ui, tr!("settings-about-credits"), Some(tr!("settings-about-credits-desc")), |ui| {
+            let (r, _) = ui.allocate_exact_size(vec2(36.0, 36.0), Sense::hover());
+            let mark = egui::Image::from_bytes("bytes://wfs-mark.png", include_bytes!("../../assets/wfs/wfs-mark.png"));
+            // The logo's dark blue needs a light ground.
+            ui.painter().rect_filled(r, 8.0, Color32::WHITE);
+            mark.paint_at(ui, r.shrink(4.0));
+        });
         divider(ui);
         setting_row(ui, tr!("settings-log-files"), Some(tr!("settings-log-files-desc")), |ui| {
             if pill(ui, tr!("settings-open"), Some(icon::FOLDER_OPEN), false).clicked() {
@@ -5263,10 +5271,11 @@ fn settings_sign_off(app: &mut App, ui: &mut Ui) {
         None => tr!("settings-counting-downloads").to_owned(),
     };
     ui.add_space(40.0);
-    let (rect, _) = ui.allocate_exact_size(vec2(ui.available_width(), 96.0), Sense::hover());
+    let (rect, _) = ui.allocate_exact_size(vec2(ui.available_width(), 116.0), Sense::hover());
     icon_at(ui, crate::appicon::get(app.app_icon), Rect::from_center_size(pos2(rect.center().x, rect.top() + 22.0), vec2(44.0, 44.0)));
-    ui.painter().text(pos2(rect.center().x, rect.top() + 58.0), Align2::CENTER_CENTER, "Aeri", theme::bold(17.0), theme::text());
-    ui.painter().text(pos2(rect.center().x, rect.top() + 82.0), Align2::CENTER_CENTER, text, theme::regular(13.0), theme::text_dim());
+    ui.painter().text(pos2(rect.center().x, rect.top() + 58.0), Align2::CENTER_CENTER, "WeTube Music", theme::bold(17.0), theme::text());
+    ui.painter().text(pos2(rect.center().x, rect.top() + 79.0), Align2::CENTER_CENTER, crate::CREDIT, theme::regular(13.0), theme::text());
+    ui.painter().text(pos2(rect.center().x, rect.top() + 101.0), Align2::CENTER_CENTER, text, theme::regular(13.0), theme::text_dim());
 }
 
 /// Settings › Network: the stream fallback, proxy, and connection test.
@@ -6683,7 +6692,7 @@ fn theme_card(ui: &mut Ui, p: &crate::preset::Preset, w: f32, selected: bool, ac
 /// A built-in theme's picture: the player with it on, the same song and line in each.
 fn built_in_picture(id: &str) -> Option<egui::ImageSource<'static>> {
     match id {
-        "aeri" => Some(("bytes://theme/aeri.webp", include_bytes!("../../assets/themes/previews/aeri.webp")).into()),
+        "wetubemusic" => Some(("bytes://theme/wetubemusic.webp", include_bytes!("../../assets/themes/previews/wetubemusic.webp")).into()),
         "classic" => Some(("bytes://theme/classic.webp", include_bytes!("../../assets/themes/previews/classic.webp")).into()),
         _ => None,
     }

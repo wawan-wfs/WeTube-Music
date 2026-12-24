@@ -22,7 +22,7 @@ impl Drop for Place {
 
 impl Place {
     fn new(name: &str) -> Self {
-        let root = std::env::temp_dir().join(format!("ytm-rs-moving-{name}-{}", std::process::id()));
+        let root = std::env::temp_dir().join(format!("wetube-music-moving-{name}-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&root);
         std::fs::create_dir_all(root.join("data")).unwrap();
         std::fs::create_dir_all(root.join("music")).unwrap();
@@ -38,11 +38,11 @@ impl Place {
     }
 
     fn old(&self) -> PathBuf {
-        self.music().join("ytm-rs")
+        self.music().join("wetube-music")
     }
 
     fn new_dir(&self) -> PathBuf {
-        self.music().join("Aeri")
+        self.music().join("WeTube Music")
     }
 
     /// A state with these songs (id and path) recorded, the folder by its old name.
@@ -129,15 +129,15 @@ fn the_whole_folder_takes_its_new_name() {
     write(&p.old().join("Queen").join("Hits").join("cover.jpg"), "cover");
     write(&p.old().join("notes.txt"), "mine");
     std::fs::create_dir(p.old().join("empty")).unwrap();
-    let elsewhere = write(&p.root.join("drive").join("ytm-rs").join("c.m4a"), "c");
+    let elsewhere = write(&p.root.join("drive").join("wetube-music").join("c.m4a"), "c");
     // Its name is like the folder's, and it isn't in it.
-    let beside = write(&p.music().join("ytm-rs old").join("d.m4a"), "d");
+    let beside = write(&p.music().join("wetube-music old").join("d.m4a"), "d");
     let state = p.state(&[("a", a), ("b", b), ("c", elsewhere.clone()), ("d", beside.clone())]);
     assert_eq!(offer(&state, &p.music()), Some(Offer { from: p.old(), to: p.new_dir() }));
 
     assert_eq!(carry(&state, &p.data(), &p.music()), Moved::All);
     assert!(!p.old().exists() && p.new_dir().join("empty").is_dir());
-    assert_eq!(p.files().keys().collect::<Vec<_>>(), ["Aeri/Queen/Hits/b.opus", "Aeri/Queen/Hits/cover.jpg", "Aeri/a.m4a", "Aeri/notes.txt", "ytm-rs old/d.m4a"]);
+    assert_eq!(p.files().keys().collect::<Vec<_>>(), ["WeTube Music/Queen/Hits/b.opus", "WeTube Music/Queen/Hits/cover.jpg", "WeTube Music/a.m4a", "WeTube Music/notes.txt", "wetube-music old/d.m4a"]);
     // Recorded where they are, in memory and on disk, and the others left alone.
     let hits = p.new_dir().join("Queen").join("Hits").join("b.opus");
     for index in [p.saved(), state.read().unwrap().index.clone()] {
@@ -145,7 +145,7 @@ fn the_whole_folder_takes_its_new_name() {
         assert_eq!((&index["c"].path, &index["d"].path), (&elsewhere, &beside));
     }
     // New songs go there, and it isn't offered again.
-    assert_eq!((state.read().unwrap().default_name, &state.read().unwrap().folder), ("Aeri", &p.new_dir()));
+    assert_eq!((state.read().unwrap().default_name, &state.read().unwrap().folder), ("WeTube Music", &p.new_dir()));
     assert_eq!(offer(&state, &p.music()), None);
 }
 
@@ -173,11 +173,11 @@ fn a_folder_thats_there_already_takes_the_files_in_and_keeps_its_own() {
     let after = p.files();
     assert_eq!(contents(&before), contents(&after));
     assert!(!p.old().exists());
-    for (name, text) in before.iter().filter(|(name, _)| name.starts_with("Aeri/")) {
+    for (name, text) in before.iter().filter(|(name, _)| name.starts_with("WeTube Music/")) {
         assert_eq!(&after[name], text, "{name} is as it was");
     }
-    assert_eq!((after["Aeri/Same (3).m4a"].as_str(), after["Aeri/Album/1 (2).m4a"].as_str()), ("old same", "old 1"));
-    assert_eq!((after["Aeri/Odd (2)/4.m4a"].as_str(), after["Aeri/noext (2)"].as_str()), ("old 4", "old noext"));
+    assert_eq!((after["WeTube Music/Same (3).m4a"].as_str(), after["WeTube Music/Album/1 (2).m4a"].as_str()), ("old same", "old 1"));
+    assert_eq!((after["WeTube Music/Odd (2)/4.m4a"].as_str(), after["WeTube Music/noext (2)"].as_str()), ("old 4", "old noext"));
     for (id, text) in [("same", "old same"), ("album", "old 1"), ("more", "old 2"), ("only", "old 3"), ("odd", "old 4"), ("new", "new same")] {
         assert_eq!(text_of(&state, id), text);
         assert_eq!(text_of(&p.restart(), id), text, "{id} on the next start");
@@ -330,14 +330,14 @@ fn its_offered_only_for_the_default_folder_by_its_old_name_with_something_in_it(
     assert!(!offered());
     assert_eq!(carry(&state, &p.data(), &p.music()), Moved::Nothing);
     // On Windows the case of a path's letters doesn't make it another.
-    state.write().unwrap().folder = p.music().join("YTM-RS");
+    state.write().unwrap().folder = p.music().join("WETUBE-MUSIC");
     assert_eq!(offered(), cfg!(windows));
     // The new name already.
     state.write().unwrap().folder = p.new_dir();
     state.write().unwrap().default_name = DEFAULT_NAMES[0];
     assert!(!offered());
     // Not asked, or answered No: nothing on disk changes.
-    assert_eq!(p.files().keys().collect::<Vec<_>>(), ["ytm-rs/a.m4a"]);
+    assert_eq!(p.files().keys().collect::<Vec<_>>(), ["wetube-music/a.m4a"]);
     // A file by the new folder's name.
     state.write().unwrap().folder = p.old();
     state.write().unwrap().default_name = DEFAULT_NAMES[1];
@@ -443,11 +443,11 @@ fn songs_recorded_by_another_way_to_the_folder_go_with_it() {
         let songs = [
             ("a", a),
             ("a2", links[2].join("a.m4a")),
-            ("b", links[0].join("ytm-rs").join("b.m4a")),
+            ("b", links[0].join("wetube-music").join("b.m4a")),
             ("c", links[1].join("c.m4a")),
-            ("c2", p.root.join("data").join("..").join("music").join("ytm-rs").join("c.m4a")),
+            ("c2", p.root.join("data").join("..").join("music").join("wetube-music").join("c.m4a")),
             // Gone, on a drive that's away, or elsewhere: left as they are.
-            ("gone", links[0].join("ytm-rs").join("No").join("d.m4a")),
+            ("gone", links[0].join("wetube-music").join("No").join("d.m4a")),
             ("away", PathBuf::from(if cfg!(windows) { r"\\?\Volume{00000000-0000-0000-0000-000000000000}\e.m4a" } else { "/no/such/e.m4a" })),
             ("else", write(&p.root.join("drive").join("f.m4a"), "f")),
         ];

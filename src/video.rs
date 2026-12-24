@@ -1748,7 +1748,7 @@ mod tests {
     #[ignore]
     async fn videos_past_visionos_live() {
         use crate::{innertube, ytdlp};
-        let dir = std::env::temp_dir().join("ytm-rs-video-live");
+        let dir = std::env::temp_dir().join("wetube-music-video-live");
         std::fs::create_dir_all(&dir).unwrap();
         let visitor = crate::ytmapi::Api::new(&dir).visitor_data(false).await.unwrap();
         let http = crate::proxy::http();

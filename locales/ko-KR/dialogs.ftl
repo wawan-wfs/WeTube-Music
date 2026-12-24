@@ -14,16 +14,16 @@ dialog-add-source-title = 이 출처를 추가할까요?
 dialog-add-source = 출처 추가
 # Before a theme that came by a link is downloaded. { $id }: the theme's ID in the link.
 dialog-theme-link-title = 이 테마를 설치할까요?
-dialog-theme-link-body = Aeri가 테마 갤러리에서 테마 { $id }을(를) 다운로드하고 그 테마로 전환합니다.
+dialog-theme-link-body = WeTube Music이 테마 갤러리에서 테마 { $id }을(를) 다운로드하고 그 테마로 전환합니다.
 # { $name }: the installed theme's name.
 dialog-theme-link-replace = 같은 ID를 가진 설치된 테마 { $name }을(를) 바꿉니다.
 dialog-theme-link-install = 테마 설치
-# A link to one of the themes Aeri comes with. { $name }: its name.
+# A link to one of the themes WeTube Music comes with. { $name }: its name.
 dialog-theme-switch-title = 테마를 바꿀까요?
 dialog-theme-switch-body = 기본 제공 테마 { $name }(으)로 바꿀까요?
 dialog-theme-switch = 바꾸기
 # { $name }: what the source calls itself. { $host }: the host name in its address.
-dialog-add-source-body = { $name }({ $host })에는 재생하는 곡과 다음에 재생할 곡의 제목과 아티스트가 전달되며, 출처에서 다운로드를 켜면 다운로드하는 곡의 정보도 전달됩니다. 또한 IP 주소, 프록시를 쓰면 프록시의 IP 주소를 볼 수 있습니다. Aeri는 출처를 제공하거나 검사하지 않습니다. 신뢰하고 사용할 권리가 있는 출처만 추가하세요.
+dialog-add-source-body = { $name }({ $host })에는 재생하는 곡과 다음에 재생할 곡의 제목과 아티스트가 전달되며, 출처에서 다운로드를 켜면 다운로드하는 곡의 정보도 전달됩니다. 또한 IP 주소, 프록시를 쓰면 프록시의 IP 주소를 볼 수 있습니다. WeTube Music은 출처를 제공하거나 검사하지 않습니다. 신뢰하고 사용할 권리가 있는 출처만 추가하세요.
 dialog-name = 이름
 dialog-my-playlist = 내 재생목록
 dialog-search-playlists = 재생목록 검색
@@ -101,10 +101,10 @@ dialog-export-csv = CSV로 저장…
 dialog-export-json = JSON으로 저장…
 dialog-export-extension = 이 형식에는 .{ $extension } 확장자를 사용하세요.
 
-dialog-move-downloads-title = ytm-rs의 새 이름은 Aeri입니다
+dialog-move-downloads-title = wetube-music의 새 이름은 WeTube Music입니다
 dialog-move-downloads-body = 다운로드한 음악이 이전 폴더에 있습니다. 새 폴더로 옮길까요?
 dialog-move-downloads-from = 이전 폴더
 dialog-move-downloads-to = 새 폴더
-dialog-move-downloads = Aeri로 옮기기
+dialog-move-downloads = WeTube Music으로 옮기기
 dialog-move-downloads-keep = 이전 폴더 유지
 dialog-move-downloads-moving = 음악을 옮기는 중…

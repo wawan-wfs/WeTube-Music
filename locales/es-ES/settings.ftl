@@ -197,7 +197,7 @@ settings-0-db = 0 dB
 ## Speed and effects
 
 settings-playback-speed = Velocidad y efectos
-settings-playback-speed-desc = Reproduce canciones más rápido o más despacio, en otra tonalidad o con reverberación, también desde un botón en la barra del reproductor. Las letras siguen sincronizadas. Vuelve a la normalidad cada vez que se inicia Aeri.
+settings-playback-speed-desc = Reproduce canciones más rápido o más despacio, en otra tonalidad o con reverberación, también desde un botón en la barra del reproductor. Las letras siguen sincronizadas. Vuelve a la normalidad cada vez que se inicia WeTube Music.
 settings-speed = Velocidad
 settings-keep-pitch = Mantener el tono
 settings-keep-pitch-desc = Más rápido o más lento sin sonar más agudo o más grave. Desactivado, el tono cambia con la velocidad, como un disco.
@@ -214,7 +214,7 @@ settings-playback-speed-jam-note = Vuelve a lo normal mientras estás en un jam,
 ## Sources
 
 settings-sources = Fuentes
-settings-sources-empty = Añade una fuente de audio propia y las canciones se reproducirán desde ella cuando las tenga. Aeri no proporciona ninguna fuente.
+settings-sources-empty = Añade una fuente de audio propia y las canciones se reproducirán desde ella cuando las tenga. WeTube Music no proporciona ninguna fuente.
 settings-sources-note = Se consultan en este orden, antes que YouTube Music. Los cambios se aplican a partir de la siguiente canción.
 settings-sources-downloads = Descargar desde fuentes
 settings-sources-downloads-desc = Las canciones que descargues vendrán de tus fuentes cuando las tengan. Se conserva el archivo original salvo que las descargas estén en MP3. Los archivos sin pérdida pueden ocupar diez veces más espacio o incluso más, incluidas las canciones descargadas automáticamente.
@@ -228,7 +228,7 @@ settings-source-insecure = Usa una dirección https://. http:// sin cifrar solo 
 settings-source-unreachable = No se pudo conectar con esa dirección. Puede estar caída o bloqueada por tu red o tu proveedor de internet.
 settings-source-not-a-source = Esa dirección no respondió como una fuente.
 settings-source-no-search = Esa fuente no puede buscar canciones, así que no se puede usar.
-settings-source-declined = Esta fuente no acepta peticiones de Aeri.
+settings-source-declined = Esta fuente no acepta peticiones de WeTube Music.
 settings-source-already-added = Esa fuente ya está en tu lista.
 settings-source-save-failed = No se pudieron guardar tus fuentes: { $error }
 
@@ -378,7 +378,7 @@ settings-pill-mini-player-desc-needs-opengl = Experimental. Una pastilla pequeñ
 settings-mini-player = Mini reproductor
 settings-pill-mini-player = Mini reproductor en pastilla
 settings-auto-mini-player = Cambiar al mini reproductor al perder el foco
-settings-auto-mini-player-desc = Al cambiar a otra aplicación, la ventana se convierte en el mini reproductor. Volver a Aeri restaura la ventana completa; hacer clic en el mini reproductor lo mantiene.
+settings-auto-mini-player-desc = Al cambiar a otra aplicación, la ventana se convierte en el mini reproductor. Volver a WeTube Music restaura la ventana completa; hacer clic en el mini reproductor lo mantiene.
 settings-mini-swipe = Deslizar hacia una esquina
 settings-mini-swipe-desc = Deslizar con dos dedos en el panel táctil sobre el mini reproductor lo envía a una esquina de la pantalla, en lugar de cambiar el volumen.
 settings-mini-autohide = Ocultar los controles automáticamente
@@ -426,12 +426,12 @@ settings-app-icon-warp = Distorsión
 settings-stream-deck = Stream Deck
 settings-stream-deck-desc = Deja que un plugin de Stream Deck en este equipo controle la reproducción.
 settings-lastfm-connected = Haciendo scrobble de lo que reproduces al perfil de { $name }.
-settings-lastfm-allow = Autoriza Aeri en la página de Last.fm que se abrió en el navegador.
+settings-lastfm-allow = Autoriza WeTube Music en la página de Last.fm que se abrió en el navegador.
 # After "Last.fm: ", when signing in wasn't allowed on that page in time.
 settings-lastfm-not-allowed = Last.fm no recibió permiso a tiempo
 settings-lastfm-desc = Haz scrobble de lo que reproduces a tu perfil de Last.fm.
-# When this copy of Aeri was built without a Last.fm API key, as builds from source are.
-settings-lastfm-unavailable = Last.fm no está disponible en esta versión de Aeri.
+# When this copy of WeTube Music was built without a Last.fm API key, as builds from source are.
+settings-lastfm-unavailable = Last.fm no está disponible en esta versión de WeTube Music.
 # A notice when Last.fm no longer accepts the saved sign-in, for example after an update.
 settings-lastfm-signed-out = Last.fm cerró tu sesión. Conéctalo de nuevo en Ajustes para seguir haciendo scrobbling.
 settings-disconnect = Desconectar
@@ -505,7 +505,7 @@ settings-media-controls = Controles multimedia
 settings-media-controls-desc = Muestra la canción en los controles multimedia del sistema, como la ventana flotante de Windows al usar las teclas multimedia o de volumen. Desactivado, las teclas multimedia del teclado dejan de llegar a la app.
 settings-close-to-tray-restart-desc = En Wayland la ventana solo puede ocultarse en la bandeja y volver tras reiniciar. Hasta entonces × la minimiza.
 settings-title-bar = Barra de título
-settings-title-bar-desc = Quién dibuja la barra de título y los botones de la ventana. Automático usa la de Aeri donde el escritorio no dibuja ninguna (GNOME en Wayland).
+settings-title-bar-desc = Quién dibuja la barra de título y los botones de la ventana. Automático usa la de WeTube Music donde el escritorio no dibuja ninguna (GNOME en Wayland).
 settings-title-bar-restart-desc = La barra de título cambia en el próximo inicio.
 settings-collapse-sidebar = Contraer barra lateral
 settings-collapse-sidebar-desc = Muestra solo iconos en la barra lateral, para ventanas estrechas. El botón de menú de arriba hace lo mismo.
@@ -574,11 +574,11 @@ settings-proxy = Proxy
 settings-proxy-use-system = Usar la configuración de Windows
 settings-proxy-use-system-system = Usar la configuración del sistema
 settings-proxy-off = Sin proxy
-settings-proxy-desc = Envía todo lo que Aeri obtiene por un proxy: canciones, letras, inicio de sesión y Escuchar juntos.
+settings-proxy-desc = Envía todo lo que WeTube Music obtiene por un proxy: canciones, letras, inicio de sesión y Escuchar juntos.
 settings-proxy-windows-uses = Windows está configurado para usar { $proxy }.
-settings-proxy-windows-none = Windows no está configurado para usar un proxy, así que Aeri se conecta directamente.
+settings-proxy-windows-none = Windows no está configurado para usar un proxy, así que WeTube Music se conecta directamente.
 settings-proxy-environment-sets = El entorno define { $proxy }.
-settings-proxy-environment-none = No hay HTTPS_PROXY ni ALL_PROXY definidos, así que Aeri se conecta directamente.
+settings-proxy-environment-none = No hay HTTPS_PROXY ni ALL_PROXY definidos, así que WeTube Music se conecta directamente.
 settings-windows-proxy = Proxy de Windows
 settings-system-proxy = Proxy del sistema
 settings-proxy-address = Dirección del proxy
@@ -676,7 +676,7 @@ settings-updates-dev-build = Las actualizaciones solo funcionan en la app instal
 settings-checking-for-updates = Buscando actualizaciones…
 settings-up-to-date = Estás en la última versión ({ $version }).
 settings-update-downloading = Descargando { $version }… { $percent }%
-settings-update-ready = La versión { $version } está lista. Se instala al cerrar Aeri.
+settings-update-ready = La versión { $version } está lista. Se instala al cerrar WeTube Music.
 settings-update-available = La versión { $version } está disponible. { $step }
 settings-update-failed = No se pudieron buscar actualizaciones: { $error }
 settings-update-rate-limited = { $minutes ->
@@ -695,7 +695,7 @@ settings-restart-to-update = Reiniciar para actualizar
 settings-download = Descargar
 settings-check-now = Comprobar ahora
 settings-another-copy = Otra copia
-settings-another-copy-desc = Aeri también está instalado desde { $kind }. Para quitar esa copia, ejecuta { $cmd }
+settings-another-copy-desc = WeTube Music también está instalado desde { $kind }. Para quitar esa copia, ejecuta { $cmd }
 # { $kind } above, for the copy from the .deb, the .rpm or the Arch package (install.sh stays as it is).
 settings-another-copy-deb = el .deb
 settings-another-copy-arch = el paquete de Arch
@@ -710,7 +710,7 @@ settings-copy = Copiar
 settings-copy-version-tip = Haz doble clic para copiar la versión
 settings-version-copied = Versión copiada
 settings-log-files = Archivos de registro
-settings-log-files-desc = El aeri.log de esta sesión y el aeri.prev.log de la anterior, para adjuntar a un informe de error.
+settings-log-files-desc = El wetubemusic.log de esta sesión y el wetubemusic.prev.log de la anterior, para adjuntar a un informe de error.
 settings-about-lyrics-sources = Better Lyrics API: LRCLIB, QQ, KuGou y Better Lyrics TTML
 settings-about-themes-credit = Adaptado de la tienda de temas Better Lyrics; cada tarjeta acredita a sus creadores
 settings-background = Fondo

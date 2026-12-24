@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://aerimusic.app/sitemap.xml
+Sitemap: https://wawan-wfs.github.io/WeTube-Music/sitemap.xml

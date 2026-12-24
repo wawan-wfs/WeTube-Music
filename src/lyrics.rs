@@ -911,7 +911,7 @@ impl Client {
             .get(LRCLIB_SEARCH)
             .query(&params)
             // LRCLib asks clients to say who they are.
-            .header(reqwest::header::USER_AGENT, concat!("Aeri/", env!("CARGO_PKG_VERSION"), " (https://github.com/grapedjuice/ytm-rs)"))
+            .header(reqwest::header::USER_AGENT, concat!("WeTubeMusic/", env!("CARGO_PKG_VERSION"), " (https://github.com/wawan-wfs/WeTube-Music)"))
             .timeout(Duration::from_secs(10))
             .send()
             .await?
@@ -961,8 +961,8 @@ impl Client {
     }
 }
 
-/// Still the app's old name: the lyrics API only takes requests from names it knows.
-const USER_AGENT: &str = concat!("ytm-rs/", env!("CARGO_PKG_VERSION"), " (+https://github.com/grapedjuice/ytm-rs)");
+/// Who asks: this app, by its own name. The lyrics proxy passes such requests on by its own.
+const USER_AGENT: &str = concat!("wetube-music/", env!("CARGO_PKG_VERSION"), " (+https://github.com/wawan-wfs/WeTube-Music)");
 
 /// The stream request's form, without its token.
 fn stream_form<'a>(q: &Query) -> Vec<(&'a str, String)> {
@@ -2426,7 +2426,7 @@ mod incomplete_tests {
     #[test]
     fn a_partial_answer_is_not_kept_for_replays() {
         use super::{parse_plain, Client, Lyrics, Provider};
-        let dir = std::env::temp_dir().join(format!("ytm-rs-lyrics-recent-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("wetube-music-lyrics-recent-{}", std::process::id()));
         let client = Client::new(reqwest::Client::new(), &dir);
         let sources = vec![Lyrics::new(Provider::YoutubePlain, parse_plain("a line"), None, vec![]).unwrap()];
         let kept = |id: &str| client.recent.lock().unwrap().iter().any(|(k, _, _)| k == id);

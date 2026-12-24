@@ -3,8 +3,7 @@ name: Release
 # Builds an installer and a portable download for every platform from the tagged source:
 # Windows (setup exe and portable zip, x64 and ARM64), Linux (install.sh tarball, .deb, .rpm, AppImage,
 # portable tarball, and an Arch .pkg.tar.zst when it builds) and macOS (disk image and portable zip, Apple silicon and Intel), then attaches them all to the GitHub release for that tag,
-# each under two names: aeri-..., and ytm-rs-..., the app's name before, which copies from
-# then update from. Only the AppImage, .rpm and Arch package may be missing.
+# as WeTubeMusic-.... Only the AppImage, .rpm and Arch package may be missing.
 # Releases are written as drafts (with notes) and published here only once every
 # file is attached, so the app's updater, which reads the published releases, never
 # sees one without them. If no release exists yet, one is created as a draft to be
@@ -12,7 +11,7 @@ name: Release
 # release, the one copies before 2.0.3 read, unless the repository variable
 # HOLD_LATEST is set: then 2.0.3 stays it, to bring 2.0.2 back to 0.x.
 #
-# Nightly: at 11:47 PM Central, if main has changes to the app (its code, assets, build
+# Nightly: when run by hand with `nightly` ticked, if main has changes to the app (its code, assets, build
 # or packaging) that no release or nightly was built from, the same
 # files are built from it as version <version>-nightly.<date>, named after the version it
 # leads up to (see .github/scripts/nightly-version.sh; YTM_VERSION tells the app), and
@@ -22,10 +21,6 @@ name: Release
 on:
   push:
     tags: ["v*"]
-  schedule:
-    # Off the hour: GitHub delays or drops scheduled runs near it.
-    - cron: "47 23 * * *"
-      timezone: "America/Chicago"
   workflow_dispatch:
     inputs:
       nightly:
@@ -102,8 +97,8 @@ jobs:
         shell: bash
         run: |
           cargo_ver=$(grep -m1 '^version' Cargo.toml | cut -d'"' -f2)
-          iss_ver=$(grep -m1 '#define AppVersion' installer/ytm-rs.iss | cut -d'"' -f2)
-          echo "Cargo.toml $cargo_ver, ytm-rs.iss $iss_ver"
+          iss_ver=$(grep -m1 '#define AppVersion' installer/wetube-music.iss | cut -d'"' -f2)
+          echo "Cargo.toml $cargo_ver, wetube-music.iss $iss_ver"
           [ "$cargo_ver" = "$iss_ver" ] || { echo "version mismatch"; exit 1; }
           if [ "$GITHUB_REF_TYPE" = tag ] && [ "$GITHUB_REF_NAME" != "v$cargo_ver" ]; then
             echo "tag $GITHUB_REF_NAME does not match v$cargo_ver"; exit 1
@@ -119,7 +114,7 @@ jobs:
 
       - name: Build installer
         run: |
-          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" /Q ${{ matrix.iscc }} "/DAppVersion=$env:VERSION" installer\ytm-rs.iss
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" /Q ${{ matrix.iscc }} "/DAppVersion=$env:VERSION" installer\wetube-music.iss
           if ($LASTEXITCODE) { exit 1 }
 
       # The portable zip: the exe, the marker that makes it portable, README and LICENSE.
@@ -127,16 +122,16 @@ jobs:
         run: |
           $out = "installer\Output\portable${{ matrix.suffix }}"
           New-Item -ItemType Directory -Force $out | Out-Null
-          Copy-Item "${{ matrix.bin }}\ytm-rs.exe", installer\portable.txt, README.md, LICENSE $out
-          & "$env:SystemRoot\System32\tar.exe" -a -c -f "installer\Output\aeri-portable-$env:VERSION${{ matrix.suffix }}.zip" -C $out ytm-rs.exe portable.txt README.md LICENSE
+          Copy-Item "${{ matrix.bin }}\wetube-music.exe", installer\portable.txt, README.md, LICENSE $out
+          & "$env:SystemRoot\System32\tar.exe" -a -c -f "installer\Output\WeTubeMusic-portable-$env:VERSION${{ matrix.suffix }}.zip" -C $out wetube-music.exe portable.txt README.md LICENSE
           if ($LASTEXITCODE) { exit 1 }
 
       - uses: actions/upload-artifact@v5
         with:
           name: windows-${{ matrix.name }}
           path: |
-            installer/Output/aeri-setup-${{ env.VERSION }}${{ matrix.suffix }}.exe
-            installer/Output/aeri-portable-${{ env.VERSION }}${{ matrix.suffix }}.zip
+            installer/Output/WeTubeMusic-setup-${{ env.VERSION }}${{ matrix.suffix }}.exe
+            installer/Output/WeTubeMusic-portable-${{ env.VERSION }}${{ matrix.suffix }}.zip
           if-no-files-found: error
 
   linux:
@@ -168,7 +163,7 @@ jobs:
       # the AppImage from starting where there's none.
       - name: Check it doesn't link the system's OpenSSL
         run: |
-          needed=$(readelf -d target/release/ytm-rs)
+          needed=$(readelf -d target/release/wetube-music)
           ! grep -E 'NEEDED.*lib(ssl|crypto)' <<< "$needed"
 
       # The installer tarball: the binary, install.sh with the launcher and icon it
@@ -177,26 +172,26 @@ jobs:
       # have the license of the OpenSSL built into the binary.
       - name: Build tarballs
         run: |
-          dir="aeri-$VERSION-linux-x86_64"
+          dir="WeTubeMusic-$VERSION-linux-x86_64"
           mkdir -p "out/$dir"
-          cp target/release/ytm-rs linux/install.sh linux/ytm-rs.desktop README.md LICENSE linux/LICENSE-openssl.txt "out/$dir/"
-          cp assets/icon/icon.png "out/$dir/ytm-rs.png"
-          chmod 755 "out/$dir/ytm-rs" "out/$dir/install.sh"
+          cp target/release/wetube-music linux/install.sh linux/wetube-music.desktop README.md LICENSE linux/LICENSE-openssl.txt "out/$dir/"
+          cp assets/icon/icon.png "out/$dir/wetube-music.png"
+          chmod 755 "out/$dir/wetube-music" "out/$dir/install.sh"
           tar -czf "out/$dir.tar.gz" -C out "$dir"
-          dir="aeri-portable-$VERSION-linux-x86_64"
+          dir="WeTubeMusic-portable-$VERSION-linux-x86_64"
           mkdir -p "out/$dir"
-          cp target/release/ytm-rs linux/portable.txt README.md LICENSE linux/LICENSE-openssl.txt "out/$dir/"
-          chmod 755 "out/$dir/ytm-rs"
+          cp target/release/wetube-music linux/portable.txt README.md LICENSE linux/LICENSE-openssl.txt "out/$dir/"
+          chmod 755 "out/$dir/wetube-music"
           tar -czf "out/$dir.tar.gz" -C out "$dir"
 
-      # The .deb (aeri_<version>_amd64.deb, a nightly's as <version>+nightly.<date>, the
+      # The .deb (WeTubeMusic_<version>_amd64.deb, a nightly's as <version>+nightly.<date>, the
       # version as copies before 0.4.1 look for it; see linux/deb.sh),
       # which installs over the last one. It tells you about new versions rather than
       # updating itself.
       - name: Build the .deb
-        run: sh linux/deb.sh target/release/ytm-rs "$VERSION" out
+        run: sh linux/deb.sh target/release/wetube-music "$VERSION" out
 
-      # The AppImage (aeri-<version>-linux-x86_64.AppImage): the same binary in one
+      # The AppImage (WeTubeMusic-<version>-linux-x86_64.AppImage): the same binary in one
       # file, on the system's libraries as the tarballs are. It tells you about new
       # versions rather than updating itself. appimagetool and the runtime it puts in
       # front are pinned and checked. If this fails, the release goes ahead without it.
@@ -214,9 +209,9 @@ jobs:
             ed4ce84f0d9caff66f50bcca6ff6f35aae54ce8135408b3fa33abfc3cb384eb0 tools/appimagetool \
             2fca8b443c92510f1483a883f60061ad09b46b978b2631c807cd873a47ec260d tools/runtime             aa154fc9070614bbe7921f89db11efd1dba7a1f3a41685958110e2230f9c0ca1 tools/runtime.LICENSE | sha256sum -c
           chmod 755 tools/appimagetool
-          APPIMAGETOOL=$PWD/tools/appimagetool APPIMAGE_RUNTIME=$PWD/tools/runtime APPIMAGE_RUNTIME_LICENSE=$PWD/tools/runtime.LICENSE APPIMAGE_RUNTIME_TAG=$RUNTIME_TAG             sh linux/appimage.sh target/release/ytm-rs "$VERSION" out
+          APPIMAGETOOL=$PWD/tools/appimagetool APPIMAGE_RUNTIME=$PWD/tools/runtime APPIMAGE_RUNTIME_LICENSE=$PWD/tools/runtime.LICENSE APPIMAGE_RUNTIME_TAG=$RUNTIME_TAG             sh linux/appimage.sh target/release/wetube-music "$VERSION" out
 
-      # The .rpm (aeri-<version>-1.x86_64.rpm, a nightly's as <version>.nightly.<date>;
+      # The .rpm (WeTubeMusic-<version>-1.x86_64.rpm, a nightly's as <version>.nightly.<date>;
       # see linux/rpm.sh) for Fedora, openSUSE and their derivatives: the same binary,
       # packaged in fedora:latest, then installed in a clean one to check that every
       # library it asks for is found; only then does it join the other files. It tells you
@@ -226,20 +221,20 @@ jobs:
         continue-on-error: true
         run: |
           docker run --rm -v "$PWD:/src" -w /src fedora:latest \
-            sh -c 'dnf install -yq rpm-build && sh linux/rpm.sh target/release/ytm-rs "$0" rpm-out' "$VERSION"
+            sh -c 'dnf install -yq rpm-build && sh linux/rpm.sh target/release/wetube-music "$0" rpm-out' "$VERSION"
           docker run --rm -v "$PWD/rpm-out:/out:ro" fedora:latest \
-            sh -c 'dnf install -yq /out/*.rpm && libs=$(ldd /usr/lib/ytm-rs/ytm-rs) && ! echo "$libs" | grep "not found"'
-          cp rpm-out/aeri-*.x86_64.rpm out/
+            sh -c 'dnf install -yq /out/*.rpm && libs=$(ldd /usr/lib/wetube-music/wetube-music) && ! echo "$libs" | grep "not found"'
+          cp rpm-out/WeTubeMusic-*.x86_64.rpm out/
 
       - uses: actions/upload-artifact@v5
         with:
           name: linux
           path: |
-            out/aeri-${{ env.VERSION }}-linux-x86_64.tar.gz
-            out/aeri-portable-${{ env.VERSION }}-linux-x86_64.tar.gz
-            out/aeri_*_amd64.deb
-            out/aeri-*.x86_64.rpm
-            out/aeri-${{ env.VERSION }}-linux-x86_64.AppImage
+            out/WeTubeMusic-${{ env.VERSION }}-linux-x86_64.tar.gz
+            out/WeTubeMusic-portable-${{ env.VERSION }}-linux-x86_64.tar.gz
+            out/WeTubeMusic_*_amd64.deb
+            out/WeTubeMusic-*.x86_64.rpm
+            out/WeTubeMusic-${{ env.VERSION }}-linux-x86_64.AppImage
           if-no-files-found: error
 
   # Built on archlinux:latest, which moves under it: if this fails, the release and the
@@ -260,7 +255,7 @@ jobs:
 
       # Build against Arch's current libraries, rather than repackaging the
       # Ubuntu binary. makepkg produces a pacman-installable .pkg.tar.zst
-      # (aeri-<version>-1-x86_64.pkg.tar.zst, a nightly's as <version>.nightly.<date>, the
+      # (WeTubeMusic-<version>-1-x86_64.pkg.tar.zst, a nightly's as <version>.nightly.<date>, the
       # version as copies before 0.4.1 look for it; see linux/arch.sh),
       # which tells you about new versions rather than updating itself.
       - name: Build the Arch package
@@ -274,7 +269,7 @@ jobs:
       - uses: actions/upload-artifact@v5
         with:
           name: arch
-          path: out/aeri-*-x86_64.pkg.tar.zst
+          path: out/WeTubeMusic-*-x86_64.pkg.tar.zst
           if-no-files-found: error
           compression-level: 0
 
@@ -321,19 +316,19 @@ jobs:
         env:
           ARCH: ${{ matrix.arch }}
         run: |
-          bin="target/$ARCH-apple-darwin/release/ytm-rs"
+          bin="target/$ARCH-apple-darwin/release/wetube-music"
           stage="out/dmg-$ARCH"
-          dmg="out/aeri-setup-$VERSION-macos-$ARCH.dmg"
+          dmg="out/WeTubeMusic-setup-$VERSION-macos-$ARCH.dmg"
           mkdir -p "$stage"
           sh macos/bundle.sh "$bin" "$VERSION" "$stage"
           ln -s /Applications "$stage/Applications"
           # hdiutil on the hosted runners sometimes fails with "Resource busy"; retry.
           for try in 1 2 3; do
-            hdiutil create -volname "Aeri" -srcfolder "$stage" -ov -format UDZO "$dmg" && break
+            hdiutil create -volname "WeTube Music" -srcfolder "$stage" -ov -format UDZO "$dmg" && break
             sleep 10
           done
           [ -f "$dmg" ]
-          dir="aeri-portable-$VERSION-macos-$ARCH"
+          dir="WeTubeMusic-portable-$VERSION-macos-$ARCH"
           mkdir -p "out/$dir"
           sh macos/bundle.sh "$bin" "$VERSION" "out/$dir" portable
           cp README.md LICENSE "out/$dir/"
@@ -343,8 +338,8 @@ jobs:
         with:
           name: macos-${{ matrix.arch }}
           path: |
-            out/aeri-setup-${{ env.VERSION }}-macos-${{ matrix.arch }}.dmg
-            out/aeri-portable-${{ env.VERSION }}-macos-${{ matrix.arch }}.zip
+            out/WeTubeMusic-setup-${{ env.VERSION }}-macos-${{ matrix.arch }}.dmg
+            out/WeTubeMusic-portable-${{ env.VERSION }}-macos-${{ matrix.arch }}.zip
           if-no-files-found: error
 
   # Waits for the Arch package, but goes ahead without it if it failed.
@@ -365,9 +360,8 @@ jobs:
           path: files
           merge-multiple: true
 
-      # Each file under the app's name and its old one, which copies from before the rename
-      # update from; stops here if one is missing that the release can't do without.
-      - name: Check the files and add their old names
+      # Stops here if one is missing that the release can't do without.
+      - name: Check the files
         env:
           VERSION: ${{ needs.prepare.outputs.version }}
         run: bash .github/scripts/release-files.sh "$VERSION" files
@@ -383,7 +377,7 @@ jobs:
             gh release upload "$GITHUB_REF_NAME" files/* --clobber
             gh release edit "$GITHUB_REF_NAME" --draft=false --latest="$([ -n "$HOLD_LATEST" ] && echo false || echo true)"
           else
-            gh release create "$GITHUB_REF_NAME" files/* --draft --title "Aeri ${GITHUB_REF_NAME#v}" --notes ""
+            gh release create "$GITHUB_REF_NAME" files/* --draft --title "WeTube Music ${GITHUB_REF_NAME#v}" --notes ""
           fi
 
   nightly:
@@ -402,9 +396,8 @@ jobs:
           path: files
           merge-multiple: true
 
-      # Each file under the app's name and its old one, which copies from before the rename
-      # update from; stops here if one is missing that the release can't do without.
-      - name: Check the files and add their old names
+      # Stops here if one is missing that the release can't do without.
+      - name: Check the files
         env:
           VERSION: ${{ needs.prepare.outputs.version }}
         run: bash .github/scripts/release-files.sh "$VERSION" files
@@ -432,7 +425,7 @@ jobs:
             fi
           } > notes.md
           cat notes.md
-          gh release create "$tag" files/* --draft --prerelease --target "$GITHUB_SHA" --title "Aeri $VERSION" --notes-file notes.md
+          gh release create "$tag" files/* --draft --prerelease --target "$GITHUB_SHA" --title "WeTube Music $VERSION" --notes-file notes.md
           gh release edit "$tag" --draft=false --prerelease
 
       # The newest few nightlies are plenty; delete the rest, tags too.

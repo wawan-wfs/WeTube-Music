@@ -1,5 +1,5 @@
 //! Audio sources of the user's own: add-ons they run or were given the address of, asked
-//! for a song's audio before YouTube is. ytm-rs comes with none and knows of none.
+//! for a song's audio before YouTube is. wetube-music comes with none and knows of none.
 //!
 //! An add-on is an address that answers three GETs with JSON; nothing it sends is ever run:
 //! - `{base}/manifest.json`: what it's called and what it can do
@@ -553,7 +553,7 @@ fn client(class: Class) -> Option<reqwest::Client> {
             .connect_timeout(CONNECT)
             // (Only so that nothing hangs for good: what asks has a shorter limit of its own.)
             .read_timeout(BUDGET)
-            .user_agent(concat!("Aeri/", env!("CARGO_PKG_VERSION")))
+            .user_agent(concat!("WeTubeMusic/", env!("CARGO_PKG_VERSION")))
             .dns_resolver(Arc::new(Only { kind: class, proxy: proxy_name().filter(|_| !local).map(str::to_owned) }));
         let b = if local { b.no_proxy() } else { crate::proxy::apply(b) };
         // Each test has a runtime of its own, which a kept connection wouldn't outlive.
@@ -3647,7 +3647,7 @@ mod tests {
 
     #[test]
     fn the_list_is_saved_in_order_and_survives_damage() {
-        let dir = std::env::temp_dir().join(format!("ytm-rs-sources-test-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("wetube-music-sources-test-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         assert!(read(&dir).is_empty(), "nothing saved yet");
         let list = vec![

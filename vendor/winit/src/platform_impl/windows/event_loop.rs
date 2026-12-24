@@ -913,7 +913,7 @@ pub(crate) static TASKBAR_CREATED: LazyMessageId = LazyMessageId::new("TaskbarCr
 // windows above it, see `src/occluded.rs`) and posts this message with WPARAM 1 (covered) or 0
 // (seen). It's delivered as `WindowEvent::Occluded`, which macOS and X11 already send, so
 // eframe skips drawing the window while it's covered. The app registers the same string.
-static OCCLUDED_MSG_ID: LazyMessageId = LazyMessageId::new("ytm-rs::Occluded\0");
+static OCCLUDED_MSG_ID: LazyMessageId = LazyMessageId::new("wetube-music::Occluded\0");
 
 // ytm-rs: true while inside Windows' modal size/move loop (WM_ENTERSIZEMOVE..WM_EXITSIZEMOVE).
 // Assumes one winit window per process. Suppresses raw mouse motion events that would

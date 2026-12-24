@@ -1745,12 +1745,12 @@ WARNING: [youtube] n challenge solving failed
     #[test]
     #[ignore]
     fn ytdlp_and_quickjs_fetch() {
-        let dir = std::env::temp_dir().join("ytm-rs-ytdlp-fetch-test");
+        let dir = std::env::temp_dir().join("wetube-music-ytdlp-fetch-test");
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).unwrap();
         let rt = tokio::runtime::Runtime::new().unwrap();
         rt.block_on(async {
-            let http = reqwest::Client::builder().user_agent("ytm-rs").build().unwrap();
+            let http = reqwest::Client::builder().user_agent("wetube-music").build().unwrap();
             for (tool, flag) in [(YTDLP, "--version"), (QUICKJS, "--help")] {
                 let name = tool.name;
                 let (bin, _) = ensure(&http, &dir, tool, Instant::now() + FETCH_WAIT, &|| false).await.unwrap();

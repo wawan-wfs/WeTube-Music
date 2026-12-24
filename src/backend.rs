@@ -6506,7 +6506,7 @@ mod stream_settings_tests {
         let (hq, backup, music_premium) = (AtomicBool::new(false), AtomicBool::new(false), AtomicBool::new(false));
         let opened_for = StreamSettings::read(&hq, &backup, &music_premium);
         // (A folder with nothing saved: the list in use becomes an empty one.)
-        let dir = std::env::temp_dir().join(format!("ytm-rs-stream-settings-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("wetube-music-stream-settings-{}", std::process::id()));
         crate::sources::load(&dir);
         assert_ne!(StreamSettings::read(&hq, &backup, &music_premium), opened_for, "the list was put to use again");
     }
@@ -8548,7 +8548,7 @@ mod own_source_tests {
     #[test]
     fn a_prefetch_is_moot_once_the_account_or_settings_change() {
         use std::sync::atomic::{AtomicBool, AtomicU64};
-        let api = ytmapi::Api::new(&std::env::temp_dir().join("ytm-rs-prefetch-asked-as-test"));
+        let api = ytmapi::Api::new(&std::env::temp_dir().join("wetube-music-prefetch-asked-as-test"));
         let (generation, hq, backup, music_premium) = (AtomicU64::new(1), AtomicBool::new(true), AtomicBool::new(false), AtomicBool::new(false));
         let asked = AskedAs::read(&generation, &api, StreamSettings::read(&hq, &backup, &music_premium));
         assert_eq!(AskedAs::read(&generation, &api, StreamSettings::read(&hq, &backup, &music_premium)), asked);
@@ -9156,7 +9156,7 @@ mod own_source_tests {
 
     /// A folder of this test's own for the files a download fetches.
     fn parts(name: &str) -> PathBuf {
-        let dir = std::env::temp_dir().join(format!("ytm-rs-own-download-{name}-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("wetube-music-own-download-{name}-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         dir
     }

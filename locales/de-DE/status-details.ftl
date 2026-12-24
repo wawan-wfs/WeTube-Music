@@ -87,7 +87,7 @@ status-settings-file-empty = Diese Einstellungsdatei enthält keine Einstellunge
 status-settings-file-unreadable = Diese Datei konnte nicht gelesen werden. Nichts wurde geändert.
 status-settings-bad-value = Diese Einstellungsdatei hat einen Wert, den die App für „{ $setting }“ nicht verwenden kann. Nichts wurde geändert.
 
-status-downloads-moved = Deine Musik liegt jetzt im Aeri-Ordner
+status-downloads-moved = Deine Musik liegt jetzt im WeTube Music-Ordner
 status-downloads-moved-but = { $count ->
     [one] 1 Datei konnte nicht verschoben werden und liegt weiterhin im alten Ordner
    *[other] { $count } Dateien konnten nicht verschoben werden und liegen weiterhin im alten Ordner

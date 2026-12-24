@@ -14,16 +14,16 @@ dialog-add-source-title = Diese Quelle hinzufügen?
 dialog-add-source = Quelle hinzufügen
 # Before a theme that came by a link is downloaded. { $id }: the theme's ID in the link.
 dialog-theme-link-title = Dieses Design installieren?
-dialog-theme-link-body = Aeri lädt das Design { $id } aus der Design-Galerie herunter und wechselt dazu.
+dialog-theme-link-body = WeTube Music lädt das Design { $id } aus der Design-Galerie herunter und wechselt dazu.
 # { $name }: the installed theme's name.
 dialog-theme-link-replace = Es ersetzt dein installiertes Design { $name }, das dieselbe ID hat.
 dialog-theme-link-install = Design installieren
-# A link to one of the themes Aeri comes with. { $name }: its name.
+# A link to one of the themes WeTube Music comes with. { $name }: its name.
 dialog-theme-switch-title = Design wechseln?
 dialog-theme-switch-body = Zum mitgelieferten Design { $name } wechseln?
 dialog-theme-switch = Wechseln
 # { $name }: what the source calls itself. { $host }: the host name in its address.
-dialog-add-source-body = { $name } ({ $host }) erhält Titel und Interpret der Titel, die du abspielst, derer, die als Nächstes kommen, und derer, die du herunterlädst, wenn du „Von Quellen herunterladen“ einschaltest, und kann deine IP-Adresse sehen oder die deines Proxys, falls du einen verwendest. Aeri stellt keine Quellen bereit und prüft sie nicht. Füge nur solche hinzu, denen du vertraust und die du nutzen darfst.
+dialog-add-source-body = { $name } ({ $host }) erhält Titel und Interpret der Titel, die du abspielst, derer, die als Nächstes kommen, und derer, die du herunterlädst, wenn du „Von Quellen herunterladen“ einschaltest, und kann deine IP-Adresse sehen oder die deines Proxys, falls du einen verwendest. WeTube Music stellt keine Quellen bereit und prüft sie nicht. Füge nur solche hinzu, denen du vertraust und die du nutzen darfst.
 dialog-name = Name
 dialog-my-playlist = Meine Playlist
 dialog-search-playlists = Deine Playlists durchsuchen
@@ -102,10 +102,10 @@ dialog-export-csv = Als CSV speichern…
 dialog-export-json = Als JSON speichern…
 dialog-export-extension = Verwende für dieses Format die Dateiendung .{ $extension }.
 
-dialog-move-downloads-title = ytm-rs heißt jetzt Aeri
+dialog-move-downloads-title = wetube-music heißt jetzt WeTube Music
 dialog-move-downloads-body = Deine heruntergeladene Musik liegt im alten Ordner. In den neuen verschieben?
 dialog-move-downloads-from = Alter Ordner
 dialog-move-downloads-to = Neuer Ordner
-dialog-move-downloads = Nach Aeri verschieben
+dialog-move-downloads = Nach WeTube Music verschieben
 dialog-move-downloads-keep = Alten Ordner behalten
 dialog-move-downloads-moving = Deine Musik wird verschoben…

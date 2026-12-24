@@ -96,7 +96,7 @@ status-settings-file-empty = בקובץ ההגדרות הזה אין הגדרו�
 status-settings-file-unreadable = לא ניתן לקרוא את הקובץ הזה. שום דבר לא השתנה.
 status-settings-bad-value = בקובץ ההגדרות הזה יש ערך שהאפליקציה לא יכולה להשתמש בו עבור “{ $setting }”. שום דבר לא השתנה.
 
-status-downloads-moved = המוזיקה שלך נמצאת עכשיו בתיקייה Aeri
+status-downloads-moved = המוזיקה שלך נמצאת עכשיו בתיקייה WeTube Music
 status-downloads-moved-but = { $count ->
     [one] לא היה אפשר להעביר קובץ אחד, והוא עדיין בתיקייה הישנה
     [two] לא היה אפשר להעביר שני קבצים, והם עדיין בתיקייה הישנה

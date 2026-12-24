@@ -587,7 +587,7 @@ mod tests {
 
     #[test]
     fn the_list_is_kept_for_the_next_run() {
-        let dir = std::env::temp_dir().join(format!("ytm-rs-theme-list-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("wetube-music-theme-list-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         assert!(kept_top(&dir).is_empty());
         let card = Card { slug: "midnight-drive".into(), name: "Midnight Drive".into(), owner: "Some One".into(), image: Some("/media/0123456789abcdef0123456789abcdef.webp".into()), downloads: 12 };
@@ -610,7 +610,7 @@ mod tests {
 
     #[test]
     fn a_picture_is_noted_for_an_installed_theme() {
-        let dir = std::env::temp_dir().join(format!("ytm-rs-theme-picture-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("wetube-music-theme-picture-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         let (id, image) = ("test-store-picture", "/media/0123456789abcdef0123456789abcdef.webp");
         let mut themes = Themes::default();
@@ -642,7 +642,7 @@ mod tests {
 
     #[test]
     fn a_pictures_note_is_kept_beside_the_theme_and_checked() {
-        let dir = std::env::temp_dir().join(format!("ytm-rs-theme-notes-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("wetube-music-theme-notes-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).unwrap();
         assert_eq!(noted_image(&dir, "midnight-drive"), None);
@@ -660,7 +660,7 @@ mod tests {
 
     #[test]
     fn a_theme_file_too_large_is_not_read() {
-        let dir = std::env::temp_dir().join(format!("ytm-rs-theme-files-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("wetube-music-theme-files-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).unwrap();
         let (fine, large) = (dir.join("fine.json"), dir.join("large.json"));

@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=WeTube Music
+GenericName=Music Player
+Comment=WeTube Music by WFS Project. Native YouTube Music client
+Exec=wetube-music %u
+Icon=wetube-music
+Terminal=false
+Categories=AudioVideo;Audio;Player;
+Keywords=youtube;yt;music;player;wetube;wfs;
+StartupWMClass=wetube-music
+MimeType=x-scheme-handler/wetube-music;x-scheme-handler/wetubemusic;

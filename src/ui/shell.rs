@@ -714,7 +714,7 @@ pub fn sidebar(app: &mut App, ui: &mut Ui) {
             ui.multiply_opacity(a);
         }
         let (r, _) = ui.allocate_exact_size(vec2(32.0, 32.0), Sense::hover());
-        // Aeri's own mark, whichever app icon is picked; on whole pixels, so it stays sharp.
+        // WeTube Music's own mark, whichever app icon is picked; on whole pixels, so it stays sharp.
         let ppp = ui.ctx().pixels_per_point();
         let mark = Rect::from_min_size(r.min.round_to_pixels(ppp), r.size().round_to_pixels(ppp));
         super::pages::icon_at(ui, crate::appicon::get(crate::appicon::CLASSIC), mark);
@@ -723,11 +723,20 @@ pub fn sidebar(app: &mut App, ui: &mut Ui) {
         }
         ui.add_space(8.0);
         let logo = app.look().app.top_bar.clone();
-        let text_r = if logo.logo_text.is_empty() {
-            ui.label(egui::RichText::new("Aeri").font(theme::bold(22.0)).color(theme::text())).rect
+        let (name_r, credit_y) = if logo.logo_text.is_empty() {
+            // The name over the credit, level with the mark, and smaller in a narrowed sidebar.
+            let x = r.right() + 8.0;
+            let room = head_rect.left() + full_w - x - 8.0;
+            let wide = ui.painter().layout_no_wrap("WeTube Music".to_owned(), theme::bold(16.0), theme::text()).size().x;
+            let size = (16.0 * room / wide).clamp(12.0, 16.0);
+            let name = ui.painter().text(pos2(x, r.top() - 1.0), Align2::LEFT_TOP, "WeTube Music", theme::bold(size), theme::text());
+            (name, name.bottom())
         } else {
-            logo_name(ui, &logo, app.accent_color())
+            let name = logo_name(ui, &logo, app.accent_color());
+            (name, name.bottom() - 2.0)
         };
+        let credit_r = ui.painter().text(pos2(name_r.left(), credit_y), Align2::LEFT_TOP, crate::CREDIT, theme::regular(11.0), theme::text_dim());
+        let text_r = name_r.union(credit_r);
         let clickable = !collapsed || cfg!(target_os = "macos");
         let target = if collapsed { r } else { r.union(text_r) };
         let resp = ui.interact(target, ui.scope_id().with("logo-home"), if clickable { Sense::click() } else { Sense::hover() });
@@ -1053,7 +1062,7 @@ pub fn sidebar(app: &mut App, ui: &mut Ui) {
             icon_at(ui, pos2(rect.left() + icon_x, rect.center().y), icon::SPARKLES, 18.0, theme::text());
             if a > 0.0 {
                 ui.painter().text(pos2(rect.left() + 46.0, rect.top() + 17.0), Align2::LEFT_CENTER, title, theme::semibold(13.5), theme::with_alpha(theme::text(), a));
-                ui.painter().text(pos2(rect.left() + 46.0, rect.top() + 35.0), Align2::LEFT_CENTER, format!("Aeri {v}"), theme::regular(12.0), theme::with_alpha(theme::text(), 0.75 * a));
+                ui.painter().text(pos2(rect.left() + 46.0, rect.top() + 35.0), Align2::LEFT_CENTER, format!("WeTube Music {v}"), theme::regular(12.0), theme::with_alpha(theme::text(), 0.75 * a));
             }
             if resp.clicked() && available {
                 app.notes_dialog = Some(super::notes::NotesDialog { version: v.clone(), ready: true });

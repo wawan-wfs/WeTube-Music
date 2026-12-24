@@ -2755,7 +2755,7 @@ mod tests {
     #[test]
     fn a_file_on_disk_is_looked_over_to_its_end() {
         use crate::quality::Codec;
-        let dir = std::env::temp_dir().join(format!("ytm-rs-look-file-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("wetube-music-look-file-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).unwrap();
         let file = dir.join("file");

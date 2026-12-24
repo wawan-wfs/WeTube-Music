@@ -17,7 +17,7 @@ npx wrangler login
 npx wrangler deploy
 ```
 
-The worker comes up at `https://ytm-rs-jam.<your-subdomain>.workers.dev`. The production deploy also
+The worker comes up at `https://wetube-music-jam.<your-subdomain>.workers.dev`. The production deploy also
 answers at the custom domain `jam.aerimusic.app` (the `routes` entry in `wrangler.jsonc`), and
 the workers.dev address stays on for older app versions. A fork removes or changes that `routes` entry.
 

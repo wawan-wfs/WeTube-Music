@@ -1672,7 +1672,7 @@ impl App {
             disable_rtss,
             app_icon,
             tray: None,
-            window_title: "Aeri".to_owned(),
+            window_title: "WeTube Music".to_owned(),
             song_notifications: get("song_notifications").is_some_and(|v| v == "1"),
             media_controls: get("media_controls").is_none_or(|v| v == "1"),
             notifier: None,
@@ -4167,10 +4167,10 @@ mod time_tests {
     #[test]
     fn the_saved_theme_goes_by_the_id_it_has_now() {
         let saved = |theme: &'static str| move |k: &str| (k == "theme").then(|| theme.to_owned());
-        assert_eq!(saved_theme(None, &|_| None), "aeri");
-        assert_eq!(saved_theme(None, &saved("ytm-rs")), "aeri");
+        assert_eq!(saved_theme(None, &|_| None), "wetubemusic");
+        assert_eq!(saved_theme(None, &saved("wetube-music")), "wetubemusic");
         assert_eq!(saved_theme(None, &saved("lucid")), "lucid");
-        assert_eq!(saved_theme(Some("ytm-rs".into()), &saved("lucid")), "aeri");
+        assert_eq!(saved_theme(Some("wetube-music".into()), &saved("lucid")), "wetubemusic");
         assert_eq!(saved_theme(None, &|k| (k == "default_theme").then(|| "1".to_owned())), "classic");
     }
 
@@ -4179,7 +4179,7 @@ mod time_tests {
         // Drawn as the app's own till it's back, without that being what's saved next.
         let id = saved_theme(None, &|k| (k == "theme").then(|| "lucid".to_owned()));
         assert!(crate::preset::is_retired(&id) && crate::preset::find(&id).is_none());
-        assert_eq!((crate::preset::get(&id).id.as_str(), id.as_str()), ("aeri", "lucid"));
+        assert_eq!((crate::preset::get(&id).id.as_str(), id.as_str()), ("wetubemusic", "lucid"));
     }
 
     #[test]

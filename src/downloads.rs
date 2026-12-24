@@ -134,14 +134,14 @@ static STATE: LazyLock<RwLock<State>> =
 
 /// The default folder's name in the Music folder, and the one it had before the app was
 /// renamed, which those who have it keep.
-const DEFAULT_NAMES: [&str; 2] = ["Aeri", "ytm-rs"];
+const DEFAULT_NAMES: [&str; 2] = ["WeTube Music", "wetube-music"];
 
 /// The system's Music folder. `YTM_MUSIC_DIR` is another to use, for test runs: without it
 /// they'd be in the listener's own.
 fn music_folder() -> PathBuf {
     // Tests never see the real one, whatever they call.
     #[cfg(test)]
-    let other = Some(std::env::temp_dir().join(format!("ytm-rs-test-music-{}", std::process::id())).into());
+    let other = Some(std::env::temp_dir().join(format!("wetube-music-test-music-{}", std::process::id())).into());
     #[cfg(not(test))]
     let other = std::env::var_os("YTM_MUSIC_DIR");
     music_folder_or(other)
@@ -2573,33 +2573,33 @@ mod tests {
 
     #[test]
     fn the_default_folder_keeps_the_name_it_has() {
-        let music = std::env::temp_dir().join(format!("ytm-rs-default-folder-test-{}", std::process::id()));
+        let music = std::env::temp_dir().join(format!("wetube-music-default-folder-test-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&music);
         std::fs::create_dir_all(&music).unwrap();
-        let (old, new, away) = (music.join("ytm-rs").join("a.m4a"), music.join("Aeri").join("b.m4a"), PathBuf::from("/media/away/ytm-rs/c.m4a"));
+        let (old, new, away) = (music.join("wetube-music").join("a.m4a"), music.join("WeTube Music").join("b.m4a"), PathBuf::from("/media/away/wetube-music/c.m4a"));
         let pick = |saved: &str, songs: &[&PathBuf]| pick_default_name(saved, &music, Some(songs.iter().map(|p| p.as_path())));
         // Nothing from before: the new name, also after a first run that never saved it.
-        assert_eq!(pick("", &[]), "Aeri");
-        assert_eq!(pick("", &[&new]), "Aeri");
+        assert_eq!(pick("", &[]), "WeTube Music");
+        assert_eq!(pick("", &[&new]), "WeTube Music");
         // Songs recorded, their folder deleted or on a drive that's away, or a record that can't be read.
-        assert_eq!(pick("", &[&old]), "ytm-rs");
-        assert_eq!(pick("", &[&new, &away]), "ytm-rs");
-        assert_eq!(pick_default_name("", &music, None::<std::iter::Empty<&Path>>), "ytm-rs");
+        assert_eq!(pick("", &[&old]), "wetube-music");
+        assert_eq!(pick("", &[&new, &away]), "wetube-music");
+        assert_eq!(pick_default_name("", &music, None::<std::iter::Empty<&Path>>), "wetube-music");
         // The folder there, with nothing recorded.
-        std::fs::create_dir_all(music.join("ytm-rs")).unwrap();
-        assert_eq!(pick("", &[]), "ytm-rs");
+        std::fs::create_dir_all(music.join("wetube-music")).unwrap();
+        assert_eq!(pick("", &[]), "wetube-music");
         // Settled: whatever comes or goes since.
-        assert_eq!(pick("Aeri", &[&old]), "Aeri");
-        std::fs::remove_dir_all(music.join("ytm-rs")).unwrap();
-        assert_eq!(pick("ytm-rs", &[]), "ytm-rs");
+        assert_eq!(pick("WeTube Music", &[&old]), "WeTube Music");
+        std::fs::remove_dir_all(music.join("wetube-music")).unwrap();
+        assert_eq!(pick("wetube-music", &[]), "wetube-music");
         // Not a name of ours: as if none was saved.
-        assert_eq!(pick("../x", &[]), "Aeri");
+        assert_eq!(pick("../x", &[]), "WeTube Music");
         std::fs::remove_dir_all(&music).unwrap();
     }
 
     #[test]
     fn an_album_goes_in_its_artists_folder() {
-        let root = std::env::temp_dir().join(format!("ytm-rs-artist-dir-test-{}", std::process::id()));
+        let root = std::env::temp_dir().join(format!("wetube-music-artist-dir-test-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&root);
         std::fs::create_dir_all(&root).unwrap();
         let album = |id: &str, name: &str, artist: Option<&str>| ListFolder { id: id.into(), name: name.into(), artist: artist.map(str::to_owned) };
@@ -2655,7 +2655,7 @@ mod tests {
 
     #[test]
     fn each_list_gets_a_folder_of_its_own() {
-        let root = std::env::temp_dir().join(format!("ytm-rs-list-dir-test-{}", std::process::id()));
+        let root = std::env::temp_dir().join(format!("wetube-music-list-dir-test-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&root);
         std::fs::create_dir_all(&root).unwrap();
         let list = |id: &str, name: &str| ListFolder { id: id.into(), name: name.into(), artist: None };
@@ -2757,7 +2757,7 @@ mod tests {
     /// Downloads takes on, in a folder of its own.
     #[test]
     fn saved_files_are_linked_listed_and_playable() {
-        let dir = std::env::temp_dir().join(format!("ytm-rs-downloads-test-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("wetube-music-downloads-test-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).unwrap();
         init(&dir, &dir.join("music").display().to_string(), "", false, FileLyrics::Synced, FileFormat::Aac, false);
@@ -3162,7 +3162,7 @@ mod tests {
 
     /// A folder of a test's own.
     fn scratch(name: &str) -> PathBuf {
-        let dir = std::env::temp_dir().join(format!("ytm-rs-downloads-{name}-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("wetube-music-downloads-{name}-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).unwrap();
         dir
@@ -3352,7 +3352,7 @@ mod tests {
 
     #[test]
     fn opus_files_are_tagged_and_retagged_leaving_the_audio_as_it_is() {
-        let dir = std::env::temp_dir().join(format!("ytm-rs-opus-tags-test-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("wetube-music-opus-tags-test-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).unwrap();
         let file = dir.join("song.opus");
@@ -3390,7 +3390,7 @@ mod tests {
     #[test]
     fn fragmented_downloads_are_laid_out_plain_keeping_their_date() {
         use crate::m4a::tests::{fragmented, samples};
-        let dir = std::env::temp_dir().join(format!("ytm-rs-unfragment-test-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("wetube-music-unfragment-test-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).unwrap();
         let (old, other) = (dir.join("old.m4a"), dir.join("other.webm"));
@@ -3440,7 +3440,7 @@ mod tests {
 
     #[test]
     fn lyrics_saved_with_a_later_date_than_now_are_of_unknown_age() {
-        let file = std::env::temp_dir().join(format!("ytm-rs-lyrics-age-test-{}.json", std::process::id()));
+        let file = std::env::temp_dir().join(format!("wetube-music-lyrics-age-test-{}.json", std::process::id()));
         std::fs::write(&file, b"{}").unwrap();
         let set_mtime = |t| std::fs::File::options().write(true).open(&file).unwrap().set_modified(t).unwrap();
         let day = std::time::Duration::from_secs(24 * 3600);
@@ -3455,7 +3455,7 @@ mod tests {
     #[test]
     fn a_new_source_order_retags_the_file_without_a_lookup_and_only_then() {
         use crate::lyrics::{Line, Lyrics, Sync};
-        let dir = std::env::temp_dir().join(format!("ytm-rs-lyrics-tag-test-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("wetube-music-lyrics-tag-test-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).unwrap();
         // Not an .m4a, .opus or .mp3: the tag itself is left alone, what's noted is what's checked.
@@ -3489,7 +3489,7 @@ mod tests {
     #[test]
     fn a_tag_that_couldnt_be_written_isnt_noted() {
         use crate::lyrics::{Line, Lyrics, Sync};
-        let dir = std::env::temp_dir().join(format!("ytm-rs-lyrics-tag-fail-test-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("wetube-music-lyrics-tag-fail-test-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).unwrap();
         // An .m4a that isn't one: its tag can't be read or written.
@@ -3510,7 +3510,7 @@ mod tests {
     #[test]
     fn a_reset_with_no_automatic_lyrics_clears_the_saved_ones_and_only_the_lyrics_tag() {
         use crate::lyrics::{Line, Lyrics, Sync};
-        let dir = std::env::temp_dir().join(format!("ytm-rs-lyrics-reset-test-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("wetube-music-lyrics-reset-test-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).unwrap();
         let (audio, file) = (dir.join("song.opus"), dir.join("lyrics").join("o.json"));
@@ -3553,7 +3553,7 @@ mod tests {
 
     #[test]
     fn saved_lyrics_that_cant_be_removed_fail_the_reset() {
-        let dir = std::env::temp_dir().join(format!("ytm-rs-lyrics-reset-error-test-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("wetube-music-lyrics-reset-error-test-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         // A folder where the lyrics file should be: removing it as a file fails.
         let (audio, file) = (dir.join("song.mp3"), dir.join("lyrics").join("o.json"));

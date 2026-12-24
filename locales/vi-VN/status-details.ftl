@@ -74,6 +74,6 @@ status-settings-file-empty = Tệp cài đặt đó không có cài đặt nào.
 status-settings-file-unreadable = Không đọc được tệp đó. Không có gì bị thay đổi.
 status-settings-bad-value = Tệp cài đặt đó có giá trị ứng dụng không dùng được cho “{ $setting }”. Không có gì bị thay đổi.
 
-status-downloads-moved = Nhạc của bạn hiện ở trong thư mục Aeri
+status-downloads-moved = Nhạc của bạn hiện ở trong thư mục WeTube Music
 status-downloads-moved-but = Không thể chuyển { $count } tệp, các tệp này vẫn ở thư mục cũ
 status-downloads-not-moved = Không thể chuyển nhạc của bạn. Nhạc vẫn ở thư mục cũ.

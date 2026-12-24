@@ -14,16 +14,16 @@ dialog-add-source-title = Aggiungere questa fonte?
 dialog-add-source = Aggiungi fonte
 # Before a theme that came by a link is downloaded. { $id }: the theme's ID in the link.
 dialog-theme-link-title = Installare questo tema?
-dialog-theme-link-body = Aeri scaricherà il tema { $id } dalla galleria dei temi e passerà a quello.
+dialog-theme-link-body = WeTube Music scaricherà il tema { $id } dalla galleria dei temi e passerà a quello.
 # { $name }: the installed theme's name.
 dialog-theme-link-replace = Sostituisce il tema installato { $name }, che ha lo stesso ID.
 dialog-theme-link-install = Installa tema
-# A link to one of the themes Aeri comes with. { $name }: its name.
+# A link to one of the themes WeTube Music comes with. { $name }: its name.
 dialog-theme-switch-title = Cambiare tema?
 dialog-theme-switch-body = Passare al tema incluso { $name }?
 dialog-theme-switch = Cambia
 # { $name }: what the source calls itself. { $host }: the host name in its address.
-dialog-add-source-body = { $name } ({ $host }) riceverà il titolo e l’artista dei brani che riproduci e di quelli in coda, e di quelli che scarichi se attivi Scarica dalle fonti, e può vedere il tuo indirizzo IP, o quello del proxy se ne usi uno. Aeri non fornisce né verifica le fonti. Aggiungi solo quelle di cui ti fidi e che hai il diritto di usare.
+dialog-add-source-body = { $name } ({ $host }) riceverà il titolo e l’artista dei brani che riproduci e di quelli in coda, e di quelli che scarichi se attivi Scarica dalle fonti, e può vedere il tuo indirizzo IP, o quello del proxy se ne usi uno. WeTube Music non fornisce né verifica le fonti. Aggiungi solo quelle di cui ti fidi e che hai il diritto di usare.
 dialog-name = Nome
 dialog-my-playlist = La mia playlist
 dialog-search-playlists = Cerca nelle tue playlist
@@ -102,10 +102,10 @@ dialog-export-csv = Salva come CSV…
 dialog-export-json = Salva come JSON…
 dialog-export-extension = Usa l’estensione .{ $extension } per questo formato.
 
-dialog-move-downloads-title = ytm-rs ora si chiama Aeri
+dialog-move-downloads-title = wetube-music ora si chiama WeTube Music
 dialog-move-downloads-body = La musica che hai scaricato è nella vecchia cartella. Vuoi spostarla in quella nuova?
 dialog-move-downloads-from = Vecchia cartella
 dialog-move-downloads-to = Nuova cartella
-dialog-move-downloads = Sposta in Aeri
+dialog-move-downloads = Sposta in WeTube Music
 dialog-move-downloads-keep = Mantieni la vecchia cartella
 dialog-move-downloads-moving = Spostamento della musica…

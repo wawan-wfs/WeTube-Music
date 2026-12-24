@@ -120,7 +120,7 @@ status-settings-file-empty = لا يحتوي ملف الإعدادات ذلك ع
 status-settings-file-unreadable = تعذّرت قراءة ذلك الملف. لم يتغيّر شيء.
 status-settings-bad-value = يحتوي ملف الإعدادات ذلك على قيمة لا يستطيع التطبيق استخدامها لـ «{ $setting }». لم يتغيّر شيء.
 
-status-downloads-moved = أصبحت الموسيقى الآن في مجلد Aeri
+status-downloads-moved = أصبحت الموسيقى الآن في مجلد WeTube Music
 status-downloads-moved-but = { $count ->
     [zero] لم يتبقَّ أي ملف في المجلد القديم
     [one] تعذّر نقل ملف واحد، وما زال في المجلد القديم

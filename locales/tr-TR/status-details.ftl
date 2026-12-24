@@ -84,7 +84,7 @@ status-settings-file-empty = Bu ayar dosyasında ayar yok. Hiçbir şey değişt
 status-settings-file-unreadable = Bu dosya okunamadı. Hiçbir şey değiştirilmedi.
 status-settings-bad-value = Bu ayar dosyasında uygulamanın “{ $setting }” için kullanamayacağı bir değer var. Hiçbir şey değiştirilmedi.
 
-status-downloads-moved = Müzikleriniz artık Aeri klasöründe
+status-downloads-moved = Müzikleriniz artık WeTube Music klasöründe
 status-downloads-moved-but = { $count ->
     [one] { $count } dosya taşınamadı ve hâlâ eski klasörde
    *[other] { $count } dosya taşınamadı ve hâlâ eski klasörde

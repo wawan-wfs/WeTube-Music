@@ -1,4 +1,4 @@
-//! The Sing worker: `ytm-rs --sing-worker <runtime dir> <model file> <model id> <ep> <threads>`.
+//! The Sing worker: `wetube-music --sing-worker <runtime dir> <model file> <model id> <ep> <threads>`.
 //! A child process of the app's own binary, so ONNX Runtime (and DirectML, and the model's
 //! memory) is only ever loaded here, and all of it goes back to the system when the app
 //! stops it. It reads segments from stdin and writes their vocals to stdout (`proto`).
@@ -138,7 +138,7 @@ impl Mdx {
         if ep == Ep::DirectMl {
             ort::util::preload_dylib(runtime.join("DirectML.dll")).map_err(|e| anyhow!("{e}")).context("load DirectML.dll")?;
         }
-        let env = ort::init_from(&lib).map_err(|e| anyhow!("load {}: {e}", lib.display()))?.with_name("ytm-rs-sing").build().map_err(|e| anyhow!("{e}"))?;
+        let env = ort::init_from(&lib).map_err(|e| anyhow!("load {}: {e}", lib.display()))?.with_name("wetube-music-sing").build().map_err(|e| anyhow!("{e}"))?;
         let e = |e: ort::Error<ort::session::builder::SessionBuilder>| anyhow!("{e}");
         let mut b = Session::builder(&env)
             .map_err(|e| anyhow!("{e}"))?

@@ -389,8 +389,8 @@ mod tests {
             assert!(Prefs::load(&|k| (k == "lyric_look").then(|| none.to_owned())).look.is_none());
         }
         // The app's own theme, picked before the app was renamed.
-        let p = Prefs::load(&|k| (k == "lyric_look").then(|| "ytm-rs".to_owned()));
-        assert_eq!(p.look.as_deref(), Some("aeri"));
+        let p = Prefs::load(&|k| (k == "lyric_look").then(|| "wetube-music".to_owned()));
+        assert_eq!(p.look.as_deref(), Some("wetubemusic"));
         let _ = std::fs::remove_dir_all(&dir);
     }
 

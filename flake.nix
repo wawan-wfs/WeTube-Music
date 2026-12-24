@@ -1,5 +1,5 @@
 {
-  description = "Aeri, a native YouTube Music client";
+  description = "WeTube Music, a native YouTube Music client";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
@@ -16,13 +16,13 @@
     in
     {
       packages = forAllSystems (system: {
-        ytm-rs = (pkgs system).callPackage ./linux/package.nix { };
-        default = self.packages.${system}.ytm-rs;
+        wetube-music = (pkgs system).callPackage ./linux/package.nix { };
+        default = self.packages.${system}.wetube-music;
       });
       apps = forAllSystems (system: {
         default = {
           type = "app";
-          program = "${self.packages.${system}.default}/bin/ytm-rs";
+          program = "${self.packages.${system}.default}/bin/wetube-music";
         };
       });
       devShells = forAllSystems (system: {

@@ -255,7 +255,7 @@ mod tests {
         let (channels, length) = (from.channels().get(), from.total_duration().unwrap());
         assert_eq!(from.sample_rate().get(), 96_000);
         let peak_in = from.fold(0f32, |m, s| m.max(s.abs()));
-        let dir = std::env::temp_dir().join(format!("ytm-rs-mp3-test-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("wetube-music-mp3-test-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         let (from, to) = (dir.join("from.flac"), dir.join("to.mp3"));
         std::fs::write(&from, flac).unwrap();

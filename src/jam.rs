@@ -609,7 +609,7 @@ mod tests {
         let ok = "https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg";
         assert!(peer_track(song("dQw4w9WgXcQ", ok)).is_some_and(|t| t.thumbs.len() == 1));
         // An ID that would be a path, or anything that isn't a video ID.
-        for id in ["../../../../x", r"C:\Windows\x", r"\\host\share\x", "/tmp/ytmrs-poc", "dQw4w9WgXcQ/", "short", ""] {
+        for id in ["../../../../x", r"C:\Windows\x", r"\\host\share\x", "/tmp/wetubemusic-poc", "dQw4w9WgXcQ/", "short", ""] {
             assert!(peer_track(song(id, ok)).is_none(), "{id}");
         }
         // Pictures from anywhere else are dropped; the song stays.

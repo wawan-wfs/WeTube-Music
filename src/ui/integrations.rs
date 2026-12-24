@@ -97,7 +97,7 @@ impl App {
     /// The window's title, which the taskbar and Alt+Tab show: the current song, or the
     /// app's name with none. Named like a browser's picture in picture while the mini
     /// player is the video: Wayland lets no app put itself above others, but a KDE window
-    /// rule for that title (and the app, ytm-rs) can.
+    /// rule for that title (and the app, wetube-music) can.
     pub(super) fn sync_title(&mut self, ctx: &egui::Context) {
         let want = if self.mini.active() && super::mini::video_active() {
             crate::tr!("player-pip").to_owned()
@@ -737,7 +737,7 @@ fn window_title(song: Option<(&str, String)>) -> String {
     match song {
         Some((title, artist)) if !artist.is_empty() => format!("{title} – {artist}"),
         Some((title, _)) if !title.is_empty() => title.to_owned(),
-        _ => "Aeri".to_owned(),
+        _ => "WeTube Music".to_owned(),
     }
 }
 
@@ -866,8 +866,8 @@ mod tests {
     fn window_title_is_the_song() {
         assert_eq!(window_title(Some(("Get Lucky", "Daft Punk".to_owned()))), "Get Lucky – Daft Punk");
         assert_eq!(window_title(Some(("Get Lucky", String::new()))), "Get Lucky");
-        assert_eq!(window_title(Some(("", String::new()))), "Aeri");
-        assert_eq!(window_title(None), "Aeri");
+        assert_eq!(window_title(Some(("", String::new()))), "WeTube Music");
+        assert_eq!(window_title(None), "WeTube Music");
     }
 
     #[test]

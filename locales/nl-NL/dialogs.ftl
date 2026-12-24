@@ -14,16 +14,16 @@ dialog-add-source-title = Deze bron toevoegen?
 dialog-add-source = Bron toevoegen
 # Before a theme that came by a link is downloaded. { $id }: the theme's ID in the link.
 dialog-theme-link-title = Dit thema installeren?
-dialog-theme-link-body = Aeri downloadt het thema { $id } uit de themagalerij en schakelt ernaartoe.
+dialog-theme-link-body = WeTube Music downloadt het thema { $id } uit de themagalerij en schakelt ernaartoe.
 # { $name }: the installed theme's name.
 dialog-theme-link-replace = Het vervangt je geïnstalleerde thema { $name }, dat dezelfde ID heeft.
 dialog-theme-link-install = Thema installeren
-# A link to one of the themes Aeri comes with. { $name }: its name.
+# A link to one of the themes WeTube Music comes with. { $name }: its name.
 dialog-theme-switch-title = Van thema wisselen?
 dialog-theme-switch-body = Overschakelen naar het meegeleverde thema { $name }?
 dialog-theme-switch = Wisselen
 # { $name }: what the source calls itself. { $host }: the host name in its address.
-dialog-add-source-body = { $name } ({ $host }) krijgt de titel en artiest van de nummers die je afspeelt en van die hierna, en van de nummers die je downloadt als je Downloaden van bronnen aanzet, en kan je IP-adres zien, of dat van je proxy als je er een gebruikt. Aeri levert geen bronnen en controleert ze niet. Voeg alleen bronnen toe die je vertrouwt en die je mag gebruiken.
+dialog-add-source-body = { $name } ({ $host }) krijgt de titel en artiest van de nummers die je afspeelt en van die hierna, en van de nummers die je downloadt als je Downloaden van bronnen aanzet, en kan je IP-adres zien, of dat van je proxy als je er een gebruikt. WeTube Music levert geen bronnen en controleert ze niet. Voeg alleen bronnen toe die je vertrouwt en die je mag gebruiken.
 dialog-name = Naam
 dialog-my-playlist = Mijn afspeellijst
 dialog-search-playlists = Zoek in je afspeellijsten
@@ -102,10 +102,10 @@ dialog-export-csv = Opslaan als CSV…
 dialog-export-json = Opslaan als JSON…
 dialog-export-extension = Gebruik de bestandsextensie .{ $extension } voor dit formaat.
 
-dialog-move-downloads-title = ytm-rs heet nu Aeri
+dialog-move-downloads-title = wetube-music heet nu WeTube Music
 dialog-move-downloads-body = Je gedownloade muziek staat in de oude map. Naar de nieuwe verplaatsen?
 dialog-move-downloads-from = Oude map
 dialog-move-downloads-to = Nieuwe map
-dialog-move-downloads = Naar Aeri verplaatsen
+dialog-move-downloads = Naar WeTube Music verplaatsen
 dialog-move-downloads-keep = Oude map houden
 dialog-move-downloads-moving = Je muziek wordt verplaatst…

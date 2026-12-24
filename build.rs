@@ -17,8 +17,10 @@ fn main() {
         winresource::WindowsResource::new()
             .set_icon("assets/icon/icon.ico")
             // Windows shows these as the program's name. Unset, they're the package's.
-            .set("ProductName", "Aeri")
-            .set("FileDescription", "Aeri")
+            .set("ProductName", "WeTube Music")
+            .set("FileDescription", "WeTube Music")
+            .set("CompanyName", "WFS Project")
+            .set("LegalCopyright", "WFS Project; based on Aeri (ytm-rs) by grapedjuice. GPL-3.0")
             .set_manifest(MANIFEST)
             .compile()
             .expect("failed to embed Windows icon");

@@ -311,7 +311,7 @@ mod tests {
 
     /// A test's own data folder.
     fn data_dir(name: &str) -> PathBuf {
-        let d = std::env::temp_dir().join(format!("ytm-rs-audio-cache-{name}-{}", std::process::id()));
+        let d = std::env::temp_dir().join(format!("wetube-music-audio-cache-{name}-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&d);
         std::fs::create_dir_all(&d).unwrap();
         d

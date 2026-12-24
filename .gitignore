@@ -1,7 +1,8 @@
 /target
 
 installer/Output/
-.claude/
+.claude/*
+!.claude/skills/
 
 server/target/
 server/smoke/target/

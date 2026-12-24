@@ -1,4 +1,4 @@
-//! ytm-rs lyrics proxy. Sits in front of the Better Lyrics API: clients call this
+//! WeTube Music lyrics proxy. Sits in front of the Better Lyrics API: clients call this
 //! worker, which answers from its caches (memory, the edge, and an R2 bucket) and only calls
 //! the API on a miss. See README.md.
 
@@ -73,7 +73,7 @@ const SPICY_MAX_AGE_SECS: u64 = 30 * 24 * 60 * 60;
 async fn fetch(mut req: Request, env: Env, ctx: Context) -> Result<Response> {
     let path = req.url()?.path().to_owned();
     match (req.method(), path.as_str()) {
-        (Method::Get, "/") => Response::ok("Aeri lyrics proxy"),
+        (Method::Get, "/") => Response::ok("WeTube Music lyrics proxy"),
         (Method::Post, "/v2/lyrics") => lyrics(&mut req, &env, &ctx).await,
         (Method::Post, "/invalidate") => invalidate(&mut req, &env).await,
         _ => Response::error("not found", 404),

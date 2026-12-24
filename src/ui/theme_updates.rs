@@ -502,7 +502,7 @@ mod tests {
         assert_eq!(missing("burn", Some("sustain")), ["burn", "sustain"]);
         assert_eq!(missing("burn", Some("burn")), ["burn"]);
         assert_eq!(missing("classic", Some("sustain")), ["sustain"]);
-        assert!(missing("aeri", None).is_empty() && missing("midnight-drive", Some("gone")).is_empty());
+        assert!(missing("wetubemusic", None).is_empty() && missing("midnight-drive", Some("gone")).is_empty());
 
         let json = file("burn", "Burn", "someone", 1);
         assert!(restore(&dir, "burn", &json, "classic", Some("sustain")).is_none());

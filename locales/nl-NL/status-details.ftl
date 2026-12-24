@@ -90,7 +90,7 @@ status-settings-file-empty = Dat instellingenbestand bevat geen instellingen. Er
 status-settings-file-unreadable = Kan dat bestand niet lezen. Er is niets gewijzigd.
 status-settings-bad-value = Dat instellingenbestand heeft een waarde die de app niet kan gebruiken voor ‘{ $setting }’. Er is niets gewijzigd.
 
-status-downloads-moved = Je muziek staat nu in de map Aeri
+status-downloads-moved = Je muziek staat nu in de map WeTube Music
 status-downloads-moved-but = { $count ->
     [one] 1 bestand kon niet worden verplaatst en staat nog in de oude map
    *[other] { $count } bestanden konden niet worden verplaatst en staan nog in de oude map

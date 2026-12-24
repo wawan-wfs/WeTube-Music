@@ -13,13 +13,13 @@ use egui::Color32;
 use serde::Deserialize;
 
 /// Id of the app's own look, used when a saved theme no longer exists.
-pub const DEFAULT_ID: &str = "aeri";
+pub const DEFAULT_ID: &str = "wetubemusic";
 /// The id it had before the app was renamed: still in saved settings, files and links.
-const OLD_DEFAULT_ID: &str = "ytm-rs";
+const OLD_DEFAULT_IDS: [&str; 3] = ["aeri", "ytm-rs", "wetube-music"];
 
 /// The id a theme has now, given that one or the one it had before.
 pub fn current_id(id: &str) -> &str {
-    if id == OLD_DEFAULT_ID { DEFAULT_ID } else { id }
+    if OLD_DEFAULT_IDS.contains(&id) { DEFAULT_ID } else { id }
 }
 
 /// The themes the app came with until they were only had from the site, by their ids there:
@@ -2593,12 +2593,12 @@ mod tests {
     #[test]
     fn the_app_comes_with_two_themes() {
         let ids: Vec<&str> = all().iter().map(|p| p.id.as_str()).collect();
-        assert_eq!(ids, ["aeri", "classic"]);
+        assert_eq!(ids, ["wetubemusic", "classic"]);
         assert_eq!(RETIRED.len(), 28);
         for id in RETIRED {
             assert!(valid_id(id) && !is_builtin(id) && is_retired(id), "{id}");
         }
-        assert!(["aeri", "classic", "ytm-rs", "midnight-drive", ""].iter().all(|id| !is_retired(id)));
+        assert!(["wetubemusic", "classic", "wetube-music", "midnight-drive", ""].iter().all(|id| !is_retired(id)));
     }
 
     /// The pill's lyrics are read from their file, and are no theme's.
@@ -2754,22 +2754,22 @@ mod tests {
     #[test]
     fn the_apps_own_theme_answers_to_its_old_id() {
         let dir = theme_dir("old-id");
-        assert_eq!((DEFAULT_ID, current_id("ytm-rs"), current_id("aeri"), current_id("classic")), ("aeri", "aeri", "aeri", "classic"));
-        assert!(std::ptr::eq(get("ytm-rs"), &all()[0]) && get("ytm-rs").name == "Aeri");
-        assert!(is_builtin("ytm-rs") && all().iter().all(|p| p.id != "ytm-rs"));
-        assert_eq!(install(&dir, &theme_json("ytm-rs", "Mine")).err(), Some(InstallError::BuiltIn));
-        assert!(!dir.exists() && !remove(&dir, "ytm-rs"));
+        assert_eq!((DEFAULT_ID, current_id("wetube-music"), current_id("wetubemusic"), current_id("classic")), ("wetubemusic", "wetubemusic", "wetubemusic", "classic"));
+        assert!(std::ptr::eq(get("wetube-music"), &all()[0]) && get("wetube-music").name == "WeTube Music");
+        assert!(is_builtin("wetube-music") && all().iter().all(|p| p.id != "wetube-music"));
+        assert_eq!(install(&dir, &theme_json("wetube-music", "Mine")).err(), Some(InstallError::BuiltIn));
+        assert!(!dir.exists() && !remove(&dir, "wetube-music"));
         // Nor one already in the folder.
         std::fs::create_dir_all(&dir).unwrap();
-        std::fs::write(dir.join("ytm-rs.json"), theme_json("ytm-rs", "Mine")).unwrap();
+        std::fs::write(dir.join("wetube-music.json"), theme_json("wetube-music", "Mine")).unwrap();
         load_installed(&dir);
-        assert!(!is_installed("ytm-rs") && get("ytm-rs").name == "Aeri");
+        assert!(!is_installed("wetube-music") && get("wetube-music").name == "WeTube Music");
         // One that only says it's from the app, by its old name, is like any other.
         let mut v: serde_json::Value = serde_json::from_str(&theme_json("test-old-source", "Theirs")).unwrap();
-        (v["source"], v["creators"]) = ("ytm-rs".into(), serde_json::json!(["ytm-rs"]));
+        (v["source"], v["creators"]) = ("wetube-music".into(), serde_json::json!(["wetube-music"]));
         std::fs::write(dir.join("test-old-source.json"), v.to_string()).unwrap();
         load_installed(&dir);
-        assert_eq!(get("test-old-source").source, "ytm-rs");
+        assert_eq!(get("test-old-source").source, "wetube-music");
         assert!(remove(&dir, "test-old-source"));
         let _ = std::fs::remove_dir_all(&dir);
     }

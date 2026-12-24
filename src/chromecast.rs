@@ -268,7 +268,7 @@ impl Channel {
 
     /// Opens a virtual connection to `to` (the device, or an app on it).
     fn connect(&mut self, to: &str) -> anyhow::Result<()> {
-        self.send(to, NS_CONNECTION, &json!({ "type": "CONNECT", "origin": {}, "userAgent": "Aeri" }))
+        self.send(to, NS_CONNECTION, &json!({ "type": "CONNECT", "origin": {}, "userAgent": "WeTube Music" }))
     }
 
     fn send(&mut self, to: &str, namespace: &str, payload: &Value) -> anyhow::Result<()> {
@@ -486,7 +486,7 @@ impl Session {
                 "contentId": url,
                 "contentType": "audio/wav",
                 "streamType": "LIVE",
-                "metadata": { "metadataType": 0, "title": "Aeri" },
+                "metadata": { "metadataType": 0, "title": "WeTube Music" },
             },
         });
         let transport = self.transport.clone();

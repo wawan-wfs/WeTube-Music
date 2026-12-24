@@ -104,7 +104,7 @@ status-settings-file-empty = У цьому файлі налаштувань н�
 status-settings-file-unreadable = Не вдалося прочитати цей файл. Нічого не змінено.
 status-settings-bad-value = У цьому файлі налаштувань є значення, яке застосунок не може використати для «{ $setting }». Нічого не змінено.
 
-status-downloads-moved = Музика тепер у папці Aeri
+status-downloads-moved = Музика тепер у папці WeTube Music
 status-downloads-moved-but = { $count ->
     [one] Не вдалося перемістити { $count } файл: він залишився в старій папці
     [few] Не вдалося перемістити { $count } файли: вони залишилися в старій папці
