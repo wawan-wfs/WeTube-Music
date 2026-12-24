@@ -115,6 +115,8 @@ class PlayerHub(private val app: App) {
     private var counted: Long? = null
     private var announced: Long? = null
     private var pendingSeconds = 0L
+    private var scrobbled: Long? = null
+    private var last: Long? = null
     /** Songs whose plain file YouTube cuts short here. */
     private val cut = mutableSetOf<String>()
 
@@ -211,7 +213,10 @@ class PlayerHub(private val app: App) {
     }
 
     /** The song, and its radio after it. */
-    fun playRadio(t: Track) = play(listOf(t))
+    fun playRadio(t: Track) {
+        play(listOf(t))
+        extend(asked = true)
+    }
 
     fun shuffled(tracks: List<Track>) {
         _shuffle.value = true
@@ -422,9 +427,14 @@ class PlayerHub(private val app: App) {
     private fun moved(reason: Int) {
         sync()
         volume()
+        // The same song in another form: its video, or its audio by another way.
+        val e = _queue.value.entries.getOrNull(_queue.value.index)
+        if (e?.uid == last && reason != Player.MEDIA_ITEM_TRANSITION_REASON_REPEAT) return
+        last = e?.uid
         listenedMs = 0
         counted = null
         announced = null
+        scrobbled = null
         loop.value = null
         segments.value = emptyList()
         videoSize.value = VideoSize.UNKNOWN
@@ -444,10 +454,10 @@ class PlayerHub(private val app: App) {
     }
 
     /** Keeps music coming: the last song's radio, before the queue runs out. */
-    private fun extend() {
+    private fun extend(asked: Boolean = false) {
         val q = _queue.value
         val t = q.entries.lastOrNull()?.track ?: return
-        if (!app.settings.value.autoplay || following || t.isLocal || q.upcoming.size > 1 || _repeat.value != Player.REPEAT_MODE_OFF || radio?.isActive == true) return
+        if (!asked && !app.settings.value.autoplay || following || t.isLocal || q.upcoming.size > 1 || _repeat.value != Player.REPEAT_MODE_OFF || radio?.isActive == true) return
         radio = app.scope.launch {
             val more = runCatching { app.music.radio(t.id) }.getOrDefault(emptyList())
             val have = _queue.value.entries.map { it.track.id }.toSet()
@@ -498,8 +508,6 @@ class PlayerHub(private val app: App) {
         }
     }
 
-    private var scrobbled: Long? = null
-
     private fun listen(t: Track) = Listen(t.artistLine, t.title, t.album?.name, t.duration, System.currentTimeMillis() / 1000 - listenedMs / 1000)
 
     private fun sleepTimer() {
@@ -545,6 +553,7 @@ class PlayerHub(private val app: App) {
             old.volume = loud
             old.seekTo(pos)
             old.play()
+            fade = 0f
             exo.seekToNextMediaItem()
             app.scope.launch {
                 val steps = 40
