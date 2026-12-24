@@ -117,7 +117,7 @@ class PlaybackService : MediaLibraryService() {
         val parent = first.mediaId.substringBeforeLast('|')
         val i = first.mediaId.substringAfterLast('|').toIntOrNull()
         if (i != null) {
-            if (parent !in shown) runCatching { children(parent) }
+            if (!shown.containsKey(parent)) runCatching { children(parent) }
             shown[parent]?.let { return it to i }
         }
         return items.mapNotNull { m -> app.player.queue.value.entries.firstOrNull { it.track.id == m.mediaId }?.track } to 0

@@ -61,6 +61,12 @@
 - **Network:** your system's proxy or one of your own (HTTP, HTTPS or SOCKS5), and, signed in, a Backup stream for when YouTube stops songs on a VPN, both in Settings › Advanced.
 - Automatic updates in the background for both the installed and portable versions, with release notes when an update is ready. Pick the Nightly channel for builds of the newest changes.
 
+## Android app
+
+<!-- screenshots -->
+
+WeTube Music also runs on Android 8.0 and later, on phones and tablets, in English and Indonesian. It looks like [WeTube Stream](https://github.com/wawan-wfs/WeTube-Stream): a floating navigation bar on phones, and on tablets a side rail with the song and its queue or lyrics next to each other. The code, a list of what it can do and how to build it are in [`mobile/android`](mobile/android/README.md).
+
 ## Theme marketplace
 
 The marketplace is run by Aeri's maintainer, and its pages say Aeri: its themes work here too. Community themes live on [themes.aerimusic.app](https://themes.aerimusic.app), where you can find more looks for the app and share your own.

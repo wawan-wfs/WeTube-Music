@@ -95,6 +95,7 @@ import androidx.compose.ui.unit.sp
 import com.wfsproject.wetubemusic.App
 import com.wfsproject.wetubemusic.R
 import com.wfsproject.wetubemusic.core.Account
+import com.wfsproject.wetubemusic.localized
 import com.wfsproject.wetubemusic.player.Notice
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -154,6 +155,7 @@ fun Shell() {
 
     BoxWithConstraints(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
         val landscape = maxWidth > maxHeight
+        val tall = tall
         val tablet = when (settings.layout) {
             "tablet" -> true
             "phone" -> false
@@ -163,14 +165,14 @@ fun Shell() {
         val rail = when (settings.navigation) {
             "bottom" -> false
             "rail" -> true
-            else -> landscape && (tablet || maxHeight < 480.dp)
+            else -> landscape && (tablet || !tall)
         }
         val system = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
         val mini = queue.current != null
         val bottom = system + 12.dp + (if (mini) 72.dp else 0.dp) + (if (rail) 0.dp else 72.dp)
         CompositionLocalProvider(LocalTablet provides tablet, LocalBottomSpace provides bottom) {
             Row(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))) {
-                if (rail) Rail(nav.tab, tall = maxHeight >= 480.dp, onSelect = nav::select)
+                if (rail) Rail(nav.tab, tall = tall, onSelect = nav::select)
                 Box(Modifier.weight(1f).fillMaxHeight()) {
                     Column(Modifier.fillMaxSize().statusBarsPadding()) {
                         if (nav.page == null) TopBar(searchPill = tablet && landscape, wordmark = !rail || tablet)

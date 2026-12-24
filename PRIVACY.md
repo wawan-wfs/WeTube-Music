@@ -24,3 +24,13 @@ WeTube Music has no accounts of its own and collects nothing about you. It only 
 The app itself sends no analytics, telemetry or crash reports.
 
 **Listening history** (Settings › Storage › Keep listening history, on unless you turn it off) notes on your PC which songs you play, when, and how much of each you hear, for your listening stats. It's kept in `history.db` in the app's data folder, never sent anywhere, and you can export it or clear it in the same place. Each play also carries a short code made from your account and channel (a hash, not the ID itself), to tell accounts apart, and exports include it.
+
+## The Android app
+
+Everything above that names a feature the Android app has goes for it too. What differs:
+
+- It never contacts the lyrics cache, `lyrics.api.dacubeking.com`, Spotify, the theme marketplace, Discord, AirPlay speakers or audio sources of your own. Lyrics come from `unison.betterlyrics.org`, then from **LRCLIB** (`lrclib.net`), which receives the song's title and artist, then from YouTube Music. Translations come from Google Translate.
+- Your sign-in and scrobbling tokens stay on the device, encrypted with a key in Android's keystore. You sign in on Google's own page.
+- **Identify a song** uses the microphone, only while the page shows it's listening. As on a computer, only the fingerprint is sent.
+- Listening history, favorites, playlists and settings stay in the app's private storage. **Back up** writes them to a file you choose; it holds no sign-in.
+- Android's own backup is off for the app, so none of this is copied to a Google account.
